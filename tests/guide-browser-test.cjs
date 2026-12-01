@@ -73,7 +73,7 @@ const assert = require("node:assert/strict");
     await ask("O artigo está pronto?");
     assert.match(
       await log.locator(".guide-answer").last().textContent(),
-      /preparação/,
+      /disponível no Sobre/,
     );
     await ask("Quais apps faltam?");
     assert.match(

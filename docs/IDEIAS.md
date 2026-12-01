@@ -36,7 +36,7 @@
 
 - Linguagem Pixel: ajuda, abrir apps, listar, versão, limpar e sobre; histórico com as setas.
 - Sobre com Julia, Lais e Geovanna, proposta, inspiração em desktops antigos/Windows96 e lista de códigos.
-- Artigo do projeto aguardando o link definitivo.
+- Artigo do projeto disponível no Sobre e em `docs/artigo/RESUMO.pdf`.
 - Assistente IA implementado como guia local; Pixel Studio permanece por último.
 
 ## Guia do Pixel.OI — implementado

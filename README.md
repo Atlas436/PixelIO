@@ -194,7 +194,7 @@ O Terminal usa a linguagem Pixel para controlar os aplicativos da interface:
 
 Os comandos aceitam maiúsculas, espaços extras e nomes sem acento; `pixel abrir "Pixel Studio"` também funciona. Enter ou o botão autoral executa. Setas ↑ e ↓ navegam pelo histórico da sessão, preservando o texto ainda não enviado. O histórico guarda até 100 comandos e a saída até 150 entradas; fechar a janela limpa essa sessão. A entrada é tratada como texto e não é executada como JavaScript ou comando do computador.
 
-O Sobre contém Julia, Lais e Geovanna, a ideia do projeto, a inspiração nos desktops antigos e no Windows96, a tabela dos comandos e o link do repositório. O artigo está marcado como **em breve**, sem link provisório. A versão e a lista de comandos são compartilhadas entre os dois apps em `js/shared/project-info.js`; `js/system/app-catalog.js` centraliza os aplicativos e `js/shared/pixel-language.js` interpreta os comandos.
+O Sobre contém Julia, Lais e Geovanna, a ideia do projeto, a inspiração nos desktops antigos e no Windows96, a tabela dos comandos e o link do repositório. O artigo completo está no Sobre, com opções de leitura e download de `docs/artigo/RESUMO.pdf`. A versão e a lista de comandos são compartilhadas entre os dois apps em `js/shared/project-info.js`; `js/system/app-catalog.js` centraliza os aplicativos e `js/shared/pixel-language.js` interpreta os comandos.
 
 `npm run test:terminal` verifica interpretação, aliases, entradas inválidas, versão consistente com package.json e a integração no Chromium: ajuda, histórico, abrir/restaurar, foco, limpeza, conteúdo do Sobre, texto seguro e tela pequena. Requer o servidor local na porta 8080.
 
@@ -204,7 +204,7 @@ O ícone de Assistente IA (ou `pixel abrir guia` no Terminal) abre um guia espec
 
 - Perguntas sugeridas para começar e respostas sobre Notas, Arquivos, Galeria, Música, Spider, Configurações, Terminal, janelas e o projeto.
 - Dúvidas comuns: onde ficam os documentos, exportar notas, importar/excluir imagens, criar pastas, áudio, barra de tarefas e comandos Pixel.
-- Apresentação de Julia, Lais e Geovanna, inspiração, versão e artigo ainda pendente.
+- Apresentação de Julia, Lais e Geovanna, inspiração, versão e artigo completo com PDF.
 - Atalhos nas respostas abrem ou restauram os aplicativos apenas quando clicados, sem duplicar janelas.
 - **Dicas** usa somente o identificador do último app usado, inclusive quando minimizado; é atualizado ao trocar de app e limpo ao encerrar o sistema. Não inspeciona documentos. O guia remove seu listener ao fechar.
 - Assuntos desconhecidos recebem uma explicação dos limites e perguntas alternativas. Pixel Studio é informado como pendente; o guia não afirma converter músicas externas nem recuperar dados apagados.

@@ -61,7 +61,7 @@ const appHelp = {
   ],
   about: [
     "Conhecer o projeto",
-    `O Pixel.OI é uma interface em pixel art dentro do navegador, criada por ${members.join(", ")}. A inspiração vem de desktops clássicos e de sites como o Windows96. O Sobre reúne a proposta, as integrantes, os comandos e o código-fonte. O artigo ainda está em preparação.`,
+    `O Pixel.OI é uma interface em pixel art dentro do navegador, criada por ${members.join(", ")}. A inspiração vem de desktops clássicos e de sites como o Windows96. O Sobre reúne a proposta, as integrantes, os comandos e o código-fonte. O artigo completo e o PDF original estão disponíveis no Sobre.`,
     "Qual é a versão?",
   ],
   studio: [
@@ -123,7 +123,7 @@ export function getGuideAnswer(question, contextId = null) {
     return answer(
       "article",
       "Artigo do projeto",
-      "O artigo ainda está em preparação. O link será adicionado ao Sobre quando estiver pronto.",
+      "O artigo completo está disponível no Sobre, com opções para abrir e baixar o PDF original.",
       ["about"],
     );
   if (/\b(versao)\b/.test(q))
@@ -144,7 +144,7 @@ export function getGuideAnswer(question, contextId = null) {
     return answer(
       "pending",
       "O que ainda falta",
-      "O Pixel Studio é o único aplicativo ainda em desenvolvimento. O guia já funciona com respostas preparadas. O artigo do projeto também aguarda o link definitivo.",
+      "O Pixel Studio é o único aplicativo ainda em desenvolvimento. O guia já funciona com respostas preparadas. O artigo do projeto já pode ser lido e baixado no Sobre.",
       ["studio", "about"],
     );
   if (/\b(studio|desenhar|desenho)\b/.test(q)) return guideForApp("studio");

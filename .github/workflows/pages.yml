@@ -22,6 +22,8 @@ jobs:
           mkdir _site
           cp index.html _site/
           cp -r js css assets _site/
+          mkdir -p _site/docs
+          cp -r docs/artigo _site/docs/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

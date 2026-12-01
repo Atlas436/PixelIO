@@ -1,3 +1,4 @@
+const { readFileSync } = require("node:fs");
 const { chromium } = require("playwright");
 const assert = require("node:assert/strict");
 (async () => {
@@ -74,9 +75,28 @@ const assert = require("node:assert/strict");
       ["Julia", "Lais", "Geovanna"],
     );
     assert.match(await about.textContent(), /Windows96/);
-    assert.match(await about.textContent(), /artigo está em preparação/);
+    assert.match(await about.textContent(), /Artigo do projeto/);
     assert.equal(await about.locator("tbody tr").count(), 6);
-    assert.equal(await about.locator("a").count(), 1);
+    assert.equal(await about.locator("[data-article-download]").count(), 1);
+    assert.equal(await about.locator(".about-article-text h5").count(), 4);
+    const expected = await page.evaluate(async () =>
+      (await import("./js/shared/project-article.js")).articleSections.flatMap(
+        (section) => section.paragraphs,
+      ),
+    );
+    assert.deepEqual(
+      await about.locator(".about-article-text p").allTextContents(),
+      expected,
+    );
+    const pdfDownload = page.waitForEvent("download");
+    await about.locator("[data-article-download]").click();
+    const pdf = await pdfDownload;
+    assert.equal(pdf.suggestedFilename(), "RESUMO.pdf");
+    assert.deepEqual(
+      readFileSync(await pdf.path()),
+      readFileSync("docs/artigo/RESUMO.pdf"),
+    );
+
     await page.screenshot({ path: "/workspace/work/about-desktop.png" });
     await page
       .getByRole("button", { name: "Fechar Sobre", exact: true })
@@ -109,7 +129,7 @@ const assert = require("node:assert/strict");
     await page.screenshot({ path: "/workspace/work/about-mobile.png" });
     assert.deepEqual(errors, []);
     console.log(
-      "PASS Terminal/Sobre: comandos, ajuda, histórico, abrir/restaurar sem duplicar, foco, erros, texto seguro, limpar, membros, inspiração, artigo pendente e mobile.",
+      "PASS Terminal/Sobre: comandos, ajuda, histórico, abrir/restaurar sem duplicar, foco, erros, texto seguro, limpar, membros, inspiração, artigo disponível e mobile.",
     );
   } finally {
     await browser.close();

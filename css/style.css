@@ -1258,3 +1258,5 @@ span.app-icon {
     font-size: 20px;
   }
 }
+.about-article-text h5 {font-size:15px;color:var(--normal);margin:22px 0 10px;}
+.about-article-links {line-height:2;}
