@@ -113,6 +113,7 @@ export function createStudio() {
           name.value = loaded.name;
           size.value = loaded.size;
           cursor = { x: 0, y: 0 };
+          shapeAnchor = null;
           library.hidden = true;
           render();
           message("Projeto aberto.");

@@ -16,7 +16,7 @@
     "test:guide": "node --test tests/guide-test.mjs && node tests/guide-browser-test.cjs",
     "test:layout": "node --test tests/window-geometry-test.mjs && node tests/window-layout-browser-test.cjs",
     "test:spider-storage": "node --test tests/spider-storage-test.mjs && node tests/spider-persistence-browser-test.cjs",
-    "test:studio": "node --test tests/studio-model-test.mjs && node tests/studio-browser-test.cjs",
+    "test:studio": "node --test tests/studio-model-test.mjs && node tests/studio-browser-test.cjs && node tests/studio-project-switch-browser-test.cjs",
     "test:improvements": "node --test tests/improvements-test.mjs && node tests/improvements-browser-test.cjs",
     "test:usability": "node --test tests/usability-test.mjs && node tests/usability-browser-test.cjs"
   },
