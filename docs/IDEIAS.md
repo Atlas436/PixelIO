@@ -54,11 +54,19 @@
 
 - Partida automática em IndexedDB, com até 100 jogadas para desfazer após reabrir o site.
 - Confirmação de salvamento, tentativa manual e indicação de falha sem bloquear o jogo.
-- Backup/exportação dos dados do navegador pode ser uma próxima melhoria.
+- Backup geral/exportação e restauração dos dados locais implementados em Configurações.
 
 ## Pixel Studio — primeira versão implementada
 
 - Pixel art transparente 16/32/64, lápis, borracha, preenchimento, cores, zoom e grade.
 - Desfazer/refazer, confirmação ao substituir ou limpar e salvamento local do desenho atual.
 - PNG nativo/ampliado com transparência, download e cópias na Galeria/Arquivos.
-- Projetos múltiplos, camadas e importação de imagens podem ser evoluções futuras.
+- Projetos múltiplos e importação de PNG implementados. Camadas e animação podem ser evoluções futuras.
+
+## Melhorias integradas
+
+- Backup JSON validado com imagens, arquivos, lixeira, projetos Studio, partida Spider, links e preferência da barra.
+- Restauração aditiva com resumo, opção explícita para a partida/desenho atuais e desfazimento em caso de falha.
+- Lixeira compartilhada entre Arquivos e Galeria, com recuperação e exclusão definitiva confirmada.
+- Links favoritos do YouTube/Spotify persistidos, com nomes e reabertura.
+- Notas com negrito, títulos, listas e prévia segura; exportação HTML mantém a formatação.

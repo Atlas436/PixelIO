@@ -1,3 +1,4 @@
+import { setupBackupUI } from "../shared/backup-ui.js";
 import { pixelArt } from "../shared/assets.js";
 
 const key = "pixel-oi:taskbar-autohide";
@@ -59,5 +60,6 @@ export function createSettings() {
   content.addEventListener("focusin", () => {
     input.checked = getAutoHide();
   });
+  content.dispose = setupBackupUI(content);
   return content;
 }

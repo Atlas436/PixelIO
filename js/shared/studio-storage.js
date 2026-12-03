@@ -45,6 +45,8 @@ async function operation(mode, project) {
         mode === "readonly"
           ? store.get("current")
           : store.put(project, "current");
+    if (mode === "readwrite" && project.projectId)
+      store.put(project, `project:${project.projectId}`);
     let result;
     request.onsuccess = () => {
       result = request.result;
@@ -64,6 +66,12 @@ export async function loadStudioDraft() {
         return;
       }
       draft = project;
+      if (draft && !draft.projectId) {
+        draft = { ...draft, projectId: crypto.randomUUID() };
+        return operation("readwrite", draft).then(() =>
+          report("Desenho recuperado deste navegador."),
+        );
+      }
       report(
         project
           ? "Desenho recuperado deste navegador."
@@ -84,7 +92,10 @@ export function subscribeStudio(listener) {
   return () => listeners.delete(listener);
 }
 export function updateStudioDraft(project) {
-  draft = structuredClone(project);
+  draft = structuredClone({
+    ...project,
+    projectId: project.projectId || draft?.projectId || crypto.randomUUID(),
+  });
   revision++;
   report("Salvando desenho…");
   clearTimeout(timer);
@@ -120,3 +131,37 @@ window.addEventListener("beforeunload", (event) => {
     event.returnValue = "";
   }
 });
+
+export const hasUnsavedStudio = () => savedRevision < revision;
+export async function listStudioProjects() {
+  await flushStudio();
+  const db = await openDatabase();
+  const values = await new Promise((resolve, reject) => {
+    const tx = db.transaction("projects", "readonly"),
+      r = tx.objectStore("projects").getAll();
+    r.onsuccess = () => resolve(r.result);
+    r.onerror = () => reject(new Error("Não foi possível listar os projetos."));
+  });
+  const projects = new Map();
+  for (const project of values)
+    if (validStudioProject(project) && project.projectId)
+      projects.set(project.projectId, project);
+  return [...projects.values()];
+}
+export async function prepareStudioSwitch() {
+  await flushStudio();
+  if (hasUnsavedStudio())
+    throw new Error(
+      "Salve o desenho atual antes de trocar de projeto, ou baixe uma cópia PNG.",
+    );
+}
+export async function selectStudioProject(id) {
+  await prepareStudioSwitch();
+  const project = (await listStudioProjects()).find(
+    (project) => project.projectId === id,
+  );
+  if (!project) throw new Error("O projeto não está mais disponível.");
+  updateStudioDraft(project);
+  await flushStudio();
+  return structuredClone(draft);
+}

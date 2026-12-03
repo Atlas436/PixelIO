@@ -26,22 +26,22 @@ export const welcomeQuestions = [
 const appHelp = {
   notes: [
     "Escrever e guardar ideias",
-    "Use Nova nota e escreva o título e o texto. O salvamento é automático neste navegador. Imagem do PC e Imagem da Galeria inserem cópias na nota; você pode legendar e mudar a ordem. Exportar .txt salva só texto em Arquivos; Exportar com imagens cria um HTML com os anexos.",
+    "Use Nova nota e escreva o título e o texto. Negrito, Título do texto e Lista inserem marcações simples; Visualizar nota mostra a formatação. O salvamento é automático neste navegador. Imagem do PC e Imagem da Galeria inserem cópias na nota; você pode legendar e mudar a ordem. Exportar .txt salva só texto em Arquivos; Exportar com imagens cria um HTML com os anexos.",
     "Como exporto uma nota?",
   ],
   files: [
     "Organizar os arquivos",
-    "Importe arquivos do PC ou encontre as notas exportadas aqui. Nova pasta cria pastas e subpastas. Abra uma pasta com duplo clique ou Abrir pasta; use o caminho ou Voltar para sair. Marque as caixinhas para mover vários itens. Excluir só remove a cópia do Pixel.OI; pastas precisam estar vazias.",
+    "Importe arquivos do PC ou encontre as notas exportadas aqui. Nova pasta cria pastas e subpastas. Abra uma pasta com duplo clique ou Abrir pasta; use o caminho ou Voltar para sair. Marque as caixinhas para mover vários itens. Excluir envia o item para a Lixeira, onde é possível restaurar ou excluir definitivamente. Pastas precisam estar vazias.",
     "Como crio uma pasta?",
   ],
   gallery: [
     "Ver e guardar imagens",
-    "Importar imagens do PC adiciona PNG, JPEG, GIF, WebP, BMP ou AVIF de até 20 MB por imagem. Selecione uma miniatura para ampliar. Baixar imagem no PC e Excluir imagem ficam no painel da imagem. A Galeria compartilha os originais com Arquivos; as cópias nas notas são independentes.",
+    "Importar imagens do PC adiciona PNG, JPEG, GIF, WebP, BMP ou AVIF de até 20 MB por imagem. Selecione uma miniatura para ampliar. Baixar imagem no PC e Excluir imagem ficam no painel da imagem. A Galeria compartilha os originais e a Lixeira com Arquivos; as cópias nas notas são independentes.",
     "Como apago uma imagem?",
   ],
   music: [
     "Ouvir música",
-    "Em Meus arquivos, adicione áudios do PC e use reproduzir, pausar, fila e posição. As outras abas aceitam links de YouTube e Spotify nos players oficiais. Ao minimizar, o mini player permite controlar a reprodução. Disponibilidade e login dos players dependem de cada serviço. Fechar Música encerra a reprodução.",
+    "Em Meus arquivos, adicione áudios do PC e use reproduzir, pausar, fila e posição. As outras abas aceitam links de YouTube e Spotify nos players oficiais. Guardar link salva um favorito com nome para abrir depois. Ao minimizar, o mini player permite controlar a reprodução. Disponibilidade e login dos players dependem de cada serviço. Fechar Música encerra a reprodução.",
     "Posso baixar música do YouTube?",
   ],
   solitaire: [
@@ -66,7 +66,7 @@ const appHelp = {
   ],
   studio: [
     "Criar pixel art no Studio",
-    "No Pixel Studio, desenhe com Lápis, Borracha e Preencher em telas de 16, 32 ou 64 pixels. Use a paleta ou escolha uma cor, ajuste o zoom e ligue a grade. Desfazer e Refazer guardam até 60 ações nesta janela. O desenho atual é salvo automaticamente neste navegador. Salvar na Galeria cria uma cópia PNG também em Arquivos; Baixar PNG exporta uma cópia transparente, com opção de ampliar sem borrar. Novo desenho pede confirmação antes de substituir o atual.",
+    "No Pixel Studio, desenhe com Lápis, Borracha e Preencher em telas de 16, 32 ou 64 pixels. Use a paleta ou escolha uma cor, ajuste o zoom e ligue a grade. Desfazer e Refazer guardam até 60 ações nesta janela. Os desenhos são salvos automaticamente neste navegador. Meus projetos abre artes antigas, e Importar PNG cria um projeto mantendo proporção e transparência. Salvar na Galeria cria uma cópia PNG também em Arquivos; Baixar PNG exporta uma cópia transparente, com opção de ampliar sem borrar. Novo desenho guarda o anterior em Meus projetos.",
     "Como importo uma imagem?",
   ],
   assistant: [
@@ -119,6 +119,20 @@ export function getGuideAnswer(question, contextId = null) {
       );
     return guideForApp("terminal");
   }
+  if (/\b(backup|restauracao|migrar|transferir)\b/.test(q))
+    return answer(
+      "backup",
+      "Guardar uma cópia dos dados",
+      "Em Configurações, use Exportar backup. O JSON inclui notas, arquivos, imagens, lixeira, projetos Studio, links salvos e a partida Spider. Restaurar backup confere o arquivo e mostra um resumo antes de confirmar; notas e arquivos entram como cópias. Você escolhe se também substitui a partida e o desenho atual. Guarde o arquivo com cuidado: ele contém seus documentos.",
+      ["settings"],
+    );
+  if (/\b(lixeira|restaurar|recuperar)\b/.test(q))
+    return answer(
+      "trash",
+      "Recuperar um item",
+      "Em Arquivos ou Galeria, abra Lixeira e use Restaurar. O item volta à pasta original, ou à raiz se ela não existir. Excluir definitivamente pede confirmação e não pode ser desfeito. Notas apagadas não ficam na lixeira; para elas, ou se você limpou os dados do navegador, use um backup anterior.",
+      ["files", "gallery", "settings"],
+    );
   if (/\b(artigo)\b/.test(q))
     return answer(
       "article",
@@ -144,7 +158,7 @@ export function getGuideAnswer(question, contextId = null) {
     return answer(
       "pending",
       "O que ainda falta",
-      "Os dez aplicativos da primeira versão já estão disponíveis, incluindo o Pixel Studio. O guia funciona com respostas preparadas e o artigo pode ser lido e baixado no Sobre. Backup e restauração dos dados locais são possíveis melhorias futuras.",
+      "Os dez aplicativos da primeira versão já estão disponíveis, incluindo o Pixel Studio. O guia funciona com respostas preparadas e o artigo pode ser lido e baixado no Sobre. Configurações já permite exportar e restaurar backup dos dados locais.",
       ["studio", "about"],
     );
   if (/\b(studio|desenhar|desenho)\b/.test(q)) return guideForApp("studio");
@@ -213,7 +227,7 @@ export function getGuideAnswer(question, contextId = null) {
     return answer(
       "image-delete",
       "Excluir uma imagem",
-      "Na Galeria, selecione uma miniatura e use Excluir imagem no painel da imagem. Confirme a exclusão. Isso remove o original também de Arquivos; as cópias já inseridas nas notas continuam salvas.",
+      "Na Galeria, selecione uma miniatura e use Excluir imagem no painel da imagem. Confirme a exclusão. O original vai para a Lixeira compartilhada com Arquivos. Use Lixeira e Restaurar para recuperar; Excluir definitivamente apaga para sempre. As cópias nas notas continuam salvas.",
       ["gallery"],
     );
   if (

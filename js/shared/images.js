@@ -1,3 +1,4 @@
+import { escapeHtml, formatNoteHtml } from "./note-format.js";
 // Apenas formatos de imagem passivos; SVG/HTML nunca são inseridos na página.
 export const imageTypes = [
   "image/png",
@@ -40,14 +41,6 @@ export function imageUrls() {
     },
   };
 }
-const escapeHtml = (value) =>
-  String(value).replace(
-    /[&<>"']/g,
-    (c) =>
-      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
-        c
-      ],
-  );
 export async function noteHtml(note) {
   const images = await Promise.all(
     (note.images || []).map(async (image) => {
@@ -63,7 +56,7 @@ export async function noteHtml(note) {
   );
   return new Blob(
     [
-      `<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${escapeHtml(note.title || "Sem título")}</title><style>body{max-width:800px;margin:40px auto;padding:20px;font-family:system-ui;line-height:1.6}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}img{max-width:100%;height:auto}figure{margin:24px 0}</style><h1>${escapeHtml(note.title || "Sem título")}</h1><pre>${escapeHtml(note.body)}</pre>${images.join("")}</html>`,
+      `<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${escapeHtml(note.title || "Sem título")}</title><style>body{max-width:800px;margin:40px auto;padding:20px;font-family:system-ui;line-height:1.6}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}img{max-width:100%;height:auto}figure{margin:24px 0}</style><h1>${escapeHtml(note.title || "Sem título")}</h1>${formatNoteHtml(note.body)}${images.join("")}</html>`,
     ],
     { type: "text/html;charset=utf-8" },
   );

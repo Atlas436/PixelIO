@@ -1,7 +1,7 @@
 export const studioSizes = [16, 32, 64];
 export const isStudioColor = (value) =>
   value === null ||
-  (typeof value === "string" && /^#[0-9a-f]{6}$/i.test(value));
+  (typeof value === "string" && /^#[0-9a-f]{6}([0-9a-f]{2})?$/i.test(value));
 export function validStudioProject(value) {
   return (
     value?.version === 1 &&

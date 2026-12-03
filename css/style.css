@@ -1260,3 +1260,6 @@ span.app-icon {
 }
 .about-article-text h5 {font-size:15px;color:var(--normal);margin:22px 0 10px;}
 .about-article-links {line-height:2;}
+.settings-app {overflow:auto;}
+.backup-settings {border-top:1px solid var(--line);margin-top:20px;padding-top:8px;}.backup-settings p{font-size:12px;line-height:1.7;}.backup-buttons{display:flex;flex-wrap:wrap;gap:8px;}.backup-buttons .pixel-button{font-size:11px;padding:8px;gap:6px;}.backup-buttons .pixel-art{width:22px;height:22px;}
+.backup-overlay {position:absolute;inset:0;z-index:5000;background:#100c1ecc;display:grid;place-items:center;padding:16px;}.backup-overlay>div{width:min(560px,100%);max-height:100%;overflow:auto;background:var(--base);border:1px solid var(--normal);padding:20px;}.backup-overlay p,.backup-overlay label{font-size:12px;line-height:1.8;display:block;overflow-wrap:anywhere;}.backup-overlay button{padding:10px;border:1px solid var(--line);margin:10px 10px 0 0;}

@@ -1,3 +1,8 @@
+import {
+  getMusicLibrary,
+  saveMusicLink,
+  removeMusicLink,
+} from "../shared/music-library.js";
 import { iconButton, pixelArt } from "../shared/assets.js";
 import { parseMusicLink } from "../shared/music-links.js";
 import { createMediaControls } from "../shared/media-controls.js";
@@ -268,13 +273,84 @@ export function createMusic() {
     const pane = root.querySelector(`#music-${provider}`);
     const label = provider === "youtube" ? "YouTube" : "Spotify";
     pane.innerHTML = `<form class="music-link-form"><label for="music-link-${provider}">Link do ${label}</label><div><input type="url" id="music-link-${provider}" placeholder="${provider === "youtube" ? "https://www.youtube.com/watch?v=…" : "https://open.spotify.com/track/…"}" required><button type="submit">Abrir player</button></div></form><div class="music-embed"><p>Cole um link para carregar o player oficial.</p></div><p class="music-note">Use os controles do player para reproduzir e ajustar o volume. Alguns conteúdos exigem login ou não permitem reprodução incorporada.</p><a class="music-provider-link" target="_blank" rel="noopener noreferrer" hidden>Abrir no ${label}</a><p class="music-note">Os links do ${label} são para ouvir pelo player; não oferecem download de áudio por aqui.</p>`;
+    const saved = document.createElement("section");
+    saved.className = "music-saved";
+    saved.setAttribute("aria-label", `Links salvos do ${label}`);
+    pane.append(saved);
+    const linkName = document.createElement("input");
+    linkName.type = "text";
+    linkName.maxLength = 100;
+    linkName.placeholder = "Nome para guardar (opcional)";
+    linkName.setAttribute("aria-label", `Nome do link ${label}`);
+    pane.querySelector("form").append(linkName);
+    const save = iconButton("salvar", `Guardar link do ${label}`, () => {
+      try {
+        saveMusicLink(
+          provider,
+          pane.querySelector("input[type=url]").value,
+          linkName.value,
+        );
+        renderSaved();
+        status.textContent = "Link salvo neste navegador.";
+      } catch (error) {
+        status.textContent = error.message;
+      }
+    });
+    save.append(document.createTextNode("Guardar link"));
+    pane.querySelector("form").append(save);
+    function renderSaved() {
+      saved.replaceChildren();
+      const heading = document.createElement("h4");
+      heading.textContent = "Links salvos";
+      saved.append(heading);
+      const items = getMusicLibrary().filter(
+        (item) => item.provider === provider,
+      );
+      if (!items.length) {
+        const empty = document.createElement("p");
+        empty.textContent = "Guarde seus links favoritos para abrir depois.";
+        saved.append(empty);
+      }
+      for (const item of items) {
+        const row = document.createElement("div");
+        row.className = "music-saved-row";
+        const open = document.createElement("button");
+        open.type = "button";
+        open.textContent = item.title;
+        open.setAttribute("aria-label", `Abrir link ${item.title}`);
+        open.onclick = () => {
+          pane.querySelector("input[type=url]").value = item.url;
+          linkName.value = item.title;
+          pane.querySelector("form").requestSubmit();
+        };
+        const remove = iconButton(
+          "excluir",
+          `Remover link ${item.title}`,
+          () => {
+            try {
+              removeMusicLink(item.id);
+              renderSaved();
+              status.textContent = "Link removido da lista.";
+            } catch (error) {
+              status.textContent = error.message;
+            }
+          },
+        );
+        row.append(open, remove);
+        saved.append(row);
+      }
+    }
+    renderSaved();
     const frameArea = pane.querySelector(".music-embed");
     const open = pane.querySelector(".music-provider-link");
     pane.querySelector("form").addEventListener("submit", (event) => {
       event.preventDefault();
       let parsed;
       try {
-        parsed = parseMusicLink(pane.querySelector("input").value, provider);
+        parsed = parseMusicLink(
+          pane.querySelector("input[type=url]").value,
+          provider,
+        );
       } catch (error) {
         status.textContent = error.message;
         return;

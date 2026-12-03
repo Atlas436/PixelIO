@@ -1,3 +1,4 @@
+import { formatNoteHtml } from "../shared/note-format.js";
 import {
   isImage,
   imageAccept,
@@ -24,7 +25,8 @@ import { notifyApp } from "../shared/notifications.js";
 
 // Rascunhos ainda não gravados sobrevivem ao fechamento da janela nesta sessão.
 const drafts = new Map();
-let revision = 0;
+let revision = 0,
+  queue = Promise.resolve();
 window.addEventListener("beforeunload", (event) => {
   if (drafts.size) {
     event.preventDefault();
@@ -39,7 +41,7 @@ export function createNotes() {
     <header class="document-heading"><p class="eyebrow">PIXEL.OI / NOTAS</p><h3>Ideias que ficam.</h3><p>Salvamento automático neste navegador.</p></header>
     <div class="document-toolbar"></div>
     <div class="notes-layout"><aside class="document-sidebar"><label class="document-search">Buscar notas<input type="search" id="notes-search" placeholder="Título ou conteúdo"></label><div class="notes-list" aria-label="Suas notas"></div></aside>
-    <div class="notes-workspace"><div class="notes-empty">Crie uma nota ou selecione uma da lista.</div><div class="notes-editor" hidden><label for="note-title">Título</label><input id="note-title" placeholder="Sem título" maxlength="120" autocomplete="off"><label class="sr-only" for="note-body">Conteúdo da nota</label><textarea id="note-body" placeholder="Escreva aqui…" spellcheck="true"></textarea><span class="notes-count"></span><section class="note-images" aria-label="Imagens da nota"></section></div></div></div>
+    <div class="notes-workspace"><div class="notes-empty">Crie uma nota ou selecione uma da lista.</div><div class="notes-editor" hidden><label for="note-title">Título</label><input id="note-title" placeholder="Sem título" maxlength="120" autocomplete="off"><p class="note-format-help">Use os botões para inserir formatação e Visualizar nota para conferir. O texto usa marcações simples.</p><label class="sr-only" for="note-body">Conteúdo da nota</label><textarea id="note-body" placeholder="Escreva aqui…" spellcheck="true"></textarea><div class="note-preview" hidden></div><span class="notes-count"></span><section class="note-images" aria-label="Imagens da nota"></section></div></div></div>
     <p class="document-status" role="status" aria-live="polite">Abrindo suas notas…</p></div>`;
   const shell = root.querySelector(".document-shell"),
     dialog = createDocumentDialog(root, shell);
@@ -52,7 +54,6 @@ export function createNotes() {
     activeId = null,
     disposed = false,
     timer,
-    queue = Promise.resolve(),
     loading = 0;
   const queuedRevisions = new Map();
   const attachmentUrls = imageUrls(),
@@ -82,6 +83,53 @@ export function createNotes() {
     button.append(document.createTextNode(label));
     root.querySelector(".document-toolbar").append(button);
     return button;
+  }
+  let previewing = false;
+  const formatButtons = [];
+  function format(kind) {
+    if (!records.has(activeId)) return;
+    previewing = false;
+    body.hidden = false;
+    root.querySelector(".note-preview").hidden = true;
+    const start = body.selectionStart,
+      end = body.selectionEnd,
+      selected = body.value.slice(start, end);
+    if (kind === "bold") {
+      body.setRangeText(`**${selected || "texto"}**`, start, end, "select");
+    } else {
+      const first = body.value.lastIndexOf("\n", start - 1) + 1;
+      const block = body.value.slice(first, end);
+      const prefix = kind === "heading" ? "# " : "- ";
+      body.setRangeText(
+        block
+          .split("\n")
+          .map((line) => prefix + line)
+          .join("\n"),
+        first,
+        end,
+        "select",
+      );
+    }
+    body.focus();
+    edited();
+  }
+  for (const [label, kind] of [
+    ["Negrito", "bold"],
+    ["Título do texto", "heading"],
+    ["Lista", "list"],
+  ])
+    formatButtons.push(action("editar", label, () => format(kind)));
+  const previewButton = action("informacoes", "Visualizar nota", () => {
+    previewing = !previewing;
+    renderPreview();
+  });
+  formatButtons.push(previewButton);
+  function renderPreview() {
+    const preview = root.querySelector(".note-preview");
+    preview.hidden = !previewing;
+    body.hidden = previewing;
+    if (previewing) preview.innerHTML = formatNoteHtml(body.value);
+    previewButton.setAttribute("aria-pressed", String(previewing));
   }
   const newButton = action("adicionar", "Nova nota", async () => {
     await ready;
@@ -384,11 +432,13 @@ export function createNotes() {
       galleryButton.disabled =
       htmlButton.disabled =
         !note;
+    for (const button of formatButtons) button.disabled = !note;
     closePicker();
     renderImages();
     if (note) {
       title.value = note.title;
       body.value = note.body;
+      renderPreview();
       root.querySelector(".notes-count").textContent =
         `${note.body.length} caracteres`;
     }
@@ -412,7 +462,7 @@ export function createNotes() {
   function flush(id = activeId) {
     if (id === activeId) clearTimeout(timer);
     const draft = drafts.get(id);
-    if (!draft) return queue;
+    if (!draft) return queue.catch(() => {});
     if (queuedRevisions.get(id) === draft.revision) return queue;
     const { note, revision: version } = draft;
     queuedRevisions.set(note.id, version);
@@ -454,6 +504,7 @@ export function createNotes() {
     message(drafts.has(id) ? "Alterações ainda não salvas." : "Nota aberta.");
   }
   function edited() {
+    renderPreview();
     const previous = records.get(activeId);
     if (!previous) return;
     const note = {
@@ -503,4 +554,12 @@ export function createNotes() {
   };
   renderEditor();
   return root;
+}
+
+export async function flushNotesForBackup() {
+  await queue;
+  for (const [id, draft] of [...drafts]) {
+    await saveNote(draft.note);
+    if (drafts.get(id)?.revision === draft.revision) drafts.delete(id);
+  }
 }

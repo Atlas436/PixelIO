@@ -35,6 +35,8 @@ system.addEventListener("pixel:open-app", (event) => {
   if (app) manager.open(app);
 });
 
+system.addEventListener("pixel:prepare-data-import", () => manager.closeAll());
+
 function shutdown() {
   clearInterval(bootTimer);
   manager.closeAll();

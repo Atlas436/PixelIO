@@ -240,7 +240,7 @@ O salvamento da Spider usa `js/shared/spider-storage.js`, no banco local `pixel-
 
 ## Pixel Studio
 
-Editor de pixel art com tela transparente de **16 × 16, 32 × 32 ou 64 × 64** pixels. Escolha o tamanho da próxima tela e use **Novo desenho**; substituir a arte atual pede confirmação. A primeira versão mantém um único desenho editável neste navegador.
+Editor de pixel art com tela transparente de **16 × 16, 32 × 32 ou 64 × 64** pixels. Escolha o tamanho da próxima tela e use **Novo desenho**; criar a próxima tela pede confirmação. **Meus projetos** mantém vários desenhos editáveis neste navegador. Criar uma tela nova guarda a anterior na biblioteca.
 
 - **Lápis**, **Borracha** e **Preencher**, paleta nas cores do projeto e seletor de cor.
 - Arraste para desenhar sem lacunas; cada traço vira uma ação. **Desfazer/Refazer** mantém até 60 ações enquanto a janela está aberta. **Limpar desenho** pede confirmação e pode ser desfeito.
@@ -253,3 +253,29 @@ Editor de pixel art com tela transparente de **16 × 16, 32 × 32 ou 64 × 64** 
 Espere a mensagem **Desenho salvo neste navegador** antes de sair. Se o armazenamento falhar, a arte permanece na sessão e é possível tentar salvar novamente ou baixar o PNG. Fechar a janela força o salvamento pendente. Limpar os dados do site ou trocar de navegador/perfil não leva o desenho junto.
 
 `js/apps/studio.js` contém a interface, `js/shared/studio-model.js` as operações de desenho e `js/shared/studio-storage.js` a persistência. `npm run test:studio` verifica traços, preenchimento, transparência do PNG, desfazer/refazer, teclado, persistência, Galeria, confirmações, toque e armazenamento bloqueado.
+
+## Melhorias dos aplicativos
+
+### Backup geral
+
+Em **Configurações → Backup dos dados locais**, **Exportar backup** baixa um JSON com notas e anexos, arquivos e pastas, lixeira, projetos editáveis do Studio, a partida Spider, links de música e preferência de ocultação da barra. Não inclui os áudios temporários do Música: eles continuam sendo arquivos do computador. O backup não é criptografado nem enviado a um servidor; guarde-o com cuidado.
+
+**Restaurar backup** valida o formato, a integridade SHA-256, os anexos, os projetos e a estrutura de pastas antes de mostrar um resumo. A confirmação fecha os apps e finaliza as gravações pendentes. Notas são adicionadas como cópias; arquivos entram numa pasta nova **Backup restaurado…**, com hierarquia e lixeira preservadas. Projetos entram em Meus projetos e links são mesclados sem repetir a mesma URL/serviço. A opção marcada permite substituir também a partida Spider e o desenho atual quando estiverem no backup; desmarque-a para mantê-los. As artes anteriores do Studio permanecem na biblioteca. Após sucesso, use **Recarregar Pixel.OI**.
+
+As operações são atômicas dentro de cada banco e possuem desfazimento entre bancos caso uma etapa falhe. A interface informa se não conseguir reverter alguma etapa. Evite editar os dados em outra aba durante a restauração. O limite é 100 MB de arquivos/anexos e 150 MB para o JSON final. Não edite o conteúdo do arquivo: alterações invalidam a verificação de integridade. Ela detecta corrupção acidental, não autentica a origem do backup.
+
+### Lixeira de Arquivos e Galeria
+
+Excluir um arquivo, imagem ou pasta vazia envia o item à **Lixeira**, compartilhada entre os dois apps. **Restaurar** devolve à pasta original; se ela não existir, o item volta à raiz. Conflitos de nomes de pastas são informados. **Excluir definitivamente** pede confirmação e não pode ser desfeito. Notas e cópias baixadas não são apagadas junto; a exclusão de uma nota continua sendo permanente, mediante confirmação própria.
+
+### Projetos e importação no Studio
+
+**Meus projetos** lista desenhos editáveis salvos. Trocar de projeto finaliza o salvamento atual; se ele falhar, a troca é bloqueada para preservar o rascunho. O desenho único das versões anteriores é incorporado à biblioteca sem migração de banco. **Importar PNG** cria um novo projeto, sem apagar os outros, e preserva transparência inclusive parcial. PNGs quadrados de 16/32/64 mantêm o tamanho; os demais são ajustados à opção de Nova tela, centralizados e sem suavização. Limites: 20 MB, 16 milhões de pixels e lados de até 8192 pixels. O histórico de desfazer continua sendo da janela atual.
+
+### Links no Música e formatação nas Notas
+
+Nas abas **YouTube** e **Spotify**, informe um link e um nome opcional, depois use **Guardar link**. Os favoritos ficam neste navegador mesmo após fechar o app; abrir um item usa o player oficial e remover apaga somente o favorito. Até 500 links podem ser guardados. A lista não baixa áudio e nunca começa a tocar sozinha ao abrir o app.
+
+Em Notas, **Negrito**, **Título do texto** e **Lista** aplicam marcações simples ao texto selecionado ou à linha atual. **Visualizar nota** alterna a prévia formatada. O texto continua editável como texto puro; `.txt` mantém as marcações, e **Exportar com imagens** cria HTML com títulos, listas e negrito. HTML digitado na nota é escapado, não executado.
+
+`npm run test:improvements` cobre a formatação segura, recuperação pela lixeira, biblioteca e importação com alpha, favoritos persistidos, exportação e restauração em outro perfil preservando dados anteriores, rejeição de arquivos inválidos, restauração sem substituir os atuais e reversão de uma falha simulada no segundo banco.

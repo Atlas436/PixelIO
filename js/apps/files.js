@@ -1,3 +1,4 @@
+import { createTrash } from "../shared/trash.js";
 import { isImage } from "../shared/images.js";
 import { iconButton, pixelArt } from "../shared/assets.js";
 import {
@@ -32,6 +33,7 @@ export function createFiles() {
     <p class="document-status" role="status" aria-live="polite">Abrindo seus arquivos…</p></div>`;
   const shell = root.querySelector(".document-shell"),
     dialog = createDocumentDialog(root, shell);
+  const trash = createTrash(root, shell);
   const list = root.querySelector(".files-list"),
     details = root.querySelector(".file-details"),
     status = root.querySelector(".document-status"),
@@ -381,7 +383,7 @@ export function createFiles() {
         if (
           !(await dialog.confirm(
             isFolder(file) ? "Excluir pasta vazia?" : "Excluir arquivo?",
-            `Excluir “${file.name}” do Pixel.OI? A nota original e cópias no computador não serão apagadas.`,
+            `Enviar “${file.name}” para a Lixeira? Você poderá restaurar depois. A nota original e cópias no computador serão mantidas.`,
           )) ||
           disposed
         )
@@ -585,6 +587,7 @@ export function createFiles() {
     refreshVersion++;
     unsubscribe();
     dialog.cancel();
+    trash.dispose();
     clearPreview();
   };
   return root;

@@ -1,3 +1,4 @@
+import { createTrash } from "../shared/trash.js";
 import { iconButton } from "../shared/assets.js";
 import {
   listFiles,
@@ -23,6 +24,7 @@ export function createGallery() {
     dialog = createDocumentDialog(root, shell),
     urls = imageUrls(),
     previewUrls = imageUrls();
+  const trash = createTrash(root, shell);
   const input = root.querySelector(".gallery-input"),
     search = root.querySelector("input[type=search]"),
     grid = root.querySelector(".gallery-grid"),
@@ -85,7 +87,7 @@ export function createGallery() {
         if (
           !(await dialog.confirm(
             "Excluir imagem?",
-            `Excluir “${file.name}” da Galeria e de Arquivos? Cópias inseridas em notas serão mantidas.`,
+            `Enviar “${file.name}” para a Lixeira? Ela sairá da Galeria e de Arquivos, mas poderá ser restaurada. Cópias nas notas serão mantidas.`,
           )) ||
           disposed
         )
@@ -176,6 +178,7 @@ export function createGallery() {
     version++;
     unsubscribe();
     dialog.cancel();
+    trash.dispose();
     urls.clear();
     previewUrls.clear();
   };

@@ -81,8 +81,14 @@ async function operation(store, mode, action) {
 }
 export const listNotes = () =>
   operation("notes", "readonly", (store) => store.getAll());
-export const listFiles = () =>
-  operation("files", "readonly", (store) => store.getAll());
+export const listFiles = async () =>
+  (await operation("files", "readonly", (store) => store.getAll())).filter(
+    (entry) => !entry.deletedAt,
+  );
+export const listTrashedFiles = async () =>
+  (await operation("files", "readonly", (store) => store.getAll())).filter(
+    (entry) => entry.deletedAt,
+  );
 export const getNote = (id) =>
   operation("notes", "readonly", (store) => store.get(id));
 export async function saveNote(note) {
@@ -144,6 +150,7 @@ function validateFolderName(entries, name, parentId, exceptId = null) {
     entries.some(
       (entry) =>
         isFolder(entry) &&
+        !entry.deletedAt &&
         entry.id !== exceptId &&
         parentOf(entry) === parentId &&
         foldText(entry.name) === foldText(name),
@@ -169,7 +176,10 @@ export async function addFile(
     updatedAt: Date.now(),
   };
   return changeFiles((entries, store) => {
-    validateDestination(entries, parentId);
+    validateDestination(
+      entries.filter((entry) => !entry.deletedAt),
+      parentId,
+    );
     store.add(file);
     return file;
   });
@@ -177,7 +187,10 @@ export async function addFile(
 export function createFolder(name, parentId = null) {
   name = validateFilename(name);
   return changeFiles((entries, store) => {
-    validateDestination(entries, parentId);
+    validateDestination(
+      entries.filter((entry) => !entry.deletedAt),
+      parentId,
+    );
     validateFolderName(entries, name, parentId);
     const folder = {
       id: newDocumentId(),
@@ -194,7 +207,7 @@ export function createFolder(name, parentId = null) {
 export async function renameFile(id, name) {
   name = validateFilename(name);
   return changeFiles((entries, store) => {
-    const entry = entries.find((entry) => entry.id === id);
+    const entry = entries.find((entry) => entry.id === id && !entry.deletedAt);
     if (!entry) throw new Error("O item não está mais disponível.");
     if (isFolder(entry)) validateFolderName(entries, name, parentOf(entry), id);
     const updated = { ...entry, name, updatedAt: Date.now() };
@@ -204,11 +217,43 @@ export async function renameFile(id, name) {
 }
 export async function removeFile(id) {
   return changeFiles((entries, store) => {
-    const entry = entries.find((entry) => entry.id === id);
+    const entry = entries.find((entry) => entry.id === id && !entry.deletedAt);
     if (!entry) throw new Error("O item não está mais disponível.");
-    if (isFolder(entry) && entries.some((child) => parentOf(child) === id))
+    if (
+      isFolder(entry) &&
+      entries.some((child) => !child.deletedAt && parentOf(child) === id)
+    )
       throw new Error(
         "A pasta contém itens. Mova ou exclua o conteúdo antes de apagar a pasta.",
+      );
+    const deleted = { ...entry, deletedAt: Date.now() };
+    store.put(deleted);
+    return deleted;
+  });
+}
+export function restoreFile(id) {
+  return changeFiles((entries, store) => {
+    const entry = entries.find((item) => item.id === id && item.deletedAt);
+    if (!entry) throw new Error("O item não está mais na lixeira.");
+    const parentId = entries.some(
+      (item) =>
+        item.id === parentOf(entry) && isFolder(item) && !item.deletedAt,
+    )
+      ? parentOf(entry)
+      : null;
+    if (isFolder(entry)) validateFolderName(entries, entry.name, parentId, id);
+    const restored = { ...entry, parentId, updatedAt: Date.now() };
+    delete restored.deletedAt;
+    store.put(restored);
+    return restored;
+  });
+}
+export function deleteFilePermanently(id) {
+  return changeFiles((entries, store) => {
+    const entry = entries.find((item) => item.id === id && item.deletedAt);
+    if (!entry)
+      throw new Error(
+        "Só itens da lixeira podem ser apagados definitivamente.",
       );
     store.delete(id);
     return entry;
@@ -216,9 +261,13 @@ export async function removeFile(id) {
 }
 export function moveFile(id, parentId = null) {
   return changeFiles((entries, store) => {
-    const entry = entries.find((entry) => entry.id === id);
+    const entry = entries.find((entry) => entry.id === id && !entry.deletedAt);
     if (!entry) throw new Error("O item não está mais disponível.");
-    validateDestination(entries, parentId, isFolder(entry) ? id : null);
+    validateDestination(
+      entries.filter((entry) => !entry.deletedAt),
+      parentId,
+      isFolder(entry) ? id : null,
+    );
     if (isFolder(entry)) validateFolderName(entries, entry.name, parentId, id);
     const updated = { ...entry, parentId, updatedAt: Date.now() };
     store.put(updated);
@@ -229,7 +278,7 @@ export function moveFile(id, parentId = null) {
 export function moveFiles(ids, parentId = null) {
   return changeFiles((entries, store) => {
     const selected = [...new Set(ids)].map((id) => {
-      const entry = entries.find((item) => item.id === id);
+      const entry = entries.find((item) => item.id === id && !item.deletedAt);
       if (!entry)
         throw new Error(
           "Um dos itens não está mais disponível. Atualize a seleção.",
@@ -238,7 +287,11 @@ export function moveFiles(ids, parentId = null) {
     });
     if (!selected.length) throw new Error("Selecione pelo menos um item.");
     for (const entry of selected)
-      validateDestination(entries, parentId, isFolder(entry) ? entry.id : null);
+      validateDestination(
+        entries.filter((entry) => !entry.deletedAt),
+        parentId,
+        isFolder(entry) ? entry.id : null,
+      );
     const roots = selected.filter((entry) => {
       const trail = folderTrail(entries, parentOf(entry)) || [];
       return !trail.some((folder) =>

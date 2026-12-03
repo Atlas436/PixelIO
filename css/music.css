@@ -328,3 +328,4 @@
 .media-dock-embedded .media-dock-frame {
   height: 100%;
 }
+.music-saved{padding:10px 0;border-top:1px solid var(--line);font-size:12px;}.music-saved h4{color:var(--normal);}.music-saved-row{display:flex;gap:8px;align-items:center;margin:6px 0;}.music-saved-row>button:first-child{flex:1;text-align:left;padding:8px;overflow-wrap:anywhere;}.music-saved-row .pixel-art{width:20px;height:20px;}.music-link-form>.pixel-button{font-size:11px;gap:6px;margin:8px 0;}.music-link-form>.pixel-button .pixel-art{width:22px;height:22px;}

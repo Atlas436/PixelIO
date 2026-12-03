@@ -5,6 +5,9 @@ import {
   updateStudioDraft,
   flushStudio,
   subscribeStudio,
+  listStudioProjects,
+  selectStudioProject,
+  prepareStudioSwitch,
 } from "../shared/studio-storage.js";
 import { addFile, downloadDocument } from "../shared/documents-store.js";
 import { createDocumentDialog } from "../shared/document-dialog.js";
@@ -54,13 +57,15 @@ export function createStudio() {
     if (
       !(await dialog.confirm(
         "Começar novo desenho?",
-        "O desenho atual será substituído pelo novo. Salve uma cópia na Galeria ou baixe um PNG antes de continuar.",
+        "O desenho atual continuará em Meus projetos. Criar uma nova tela?",
         "Criar desenho",
       )) ||
       disposed
     )
       return;
+    await prepareStudioSwitch();
     drawing = new StudioDrawing({
+      projectId: crypto.randomUUID(),
       version: 1,
       name: "Meu desenho",
       size: Number(size.value),
@@ -71,6 +76,144 @@ export function createStudio() {
     changed();
     message("Nova tela transparente pronta.");
   });
+  const library = document.createElement("section");
+  library.className = "studio-library";
+  library.hidden = true;
+  library.setAttribute("aria-label", "Meus projetos");
+  shell.querySelector(".studio-actions").after(library);
+  action("arquivo", "Meus projetos", async () => {
+    const projects = await listStudioProjects();
+    library.replaceChildren();
+    library.hidden = false;
+    const heading = document.createElement("h4");
+    heading.textContent = "Meus projetos editáveis";
+    library.append(heading);
+    const close = document.createElement("button");
+    close.type = "button";
+    close.textContent = "Fechar projetos";
+    close.onclick = () => (library.hidden = true);
+    library.append(close);
+    if (!projects.length) {
+      const empty = document.createElement("p");
+      empty.textContent = "Edite e salve seu desenho para aparecer aqui.";
+      library.append(empty);
+    }
+    for (const project of projects) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = `${project.name || "Sem título"} · ${project.size} × ${project.size}`;
+      button.dataset.projectId = project.projectId;
+      button.onclick = async () => {
+        try {
+          finishStroke();
+          const loaded = await selectStudioProject(project.projectId);
+          if (disposed) return;
+          drawing = new StudioDrawing(loaded);
+          name.value = loaded.name;
+          size.value = loaded.size;
+          cursor = { x: 0, y: 0 };
+          library.hidden = true;
+          render();
+          message("Projeto aberto.");
+        } catch (error) {
+          message(error.message);
+        }
+      };
+      library.append(button);
+    }
+  });
+  const pngInput = document.createElement("input");
+  pngInput.type = "file";
+  pngInput.accept = "image/png";
+  pngInput.hidden = true;
+  pngInput.setAttribute("aria-label", "PNG para importar");
+  root.append(pngInput);
+  action("upload", "Importar PNG", () => pngInput.click());
+  pngInput.onchange = async () => {
+    const file = pngInput.files[0];
+    pngInput.value = "";
+    if (!file) return;
+    try {
+      if (file.type !== "image/png" || file.size > 20 * 1024 * 1024)
+        throw new Error("Escolha um PNG de até 20 MB.");
+      const header = new Uint8Array(await file.slice(0, 24).arrayBuffer());
+      if (
+        header.length < 24 ||
+        ![137, 80, 78, 71, 13, 10, 26, 10].every(
+          (byte, i) => header[i] === byte,
+        )
+      )
+        throw new Error("O arquivo não é um PNG válido.");
+      const dimensions = new DataView(header.buffer),
+        width = dimensions.getUint32(16),
+        height = dimensions.getUint32(20);
+      if (
+        !width ||
+        !height ||
+        width > 8192 ||
+        height > 8192 ||
+        width * height > 16000000
+      )
+        throw new Error(
+          "Importe um PNG de até 16 milhões de pixels, com lados de até 8192 pixels.",
+        );
+      const image = await createImageBitmap(file);
+      try {
+        await prepareStudioSwitch();
+        if (disposed) return;
+        const n =
+          image.width === image.height && studioSizes.includes(image.width)
+            ? image.width
+            : Number(size.value);
+        const c = document.createElement("canvas");
+        c.width = c.height = n;
+        const context = c.getContext("2d");
+        context.imageSmoothingEnabled = false;
+        const factor = Math.min(n / image.width, n / image.height),
+          w = Math.max(1, Math.round(image.width * factor)),
+          h = Math.max(1, Math.round(image.height * factor));
+        context.drawImage(
+          image,
+          Math.floor((n - w) / 2),
+          Math.floor((n - h) / 2),
+          w,
+          h,
+        );
+        const bytes = context.getImageData(0, 0, n, n).data,
+          pixels = [];
+        for (let i = 0; i < bytes.length; i += 4)
+          pixels.push(
+            bytes[i + 3] === 0
+              ? null
+              : "#" +
+                  [
+                    ...bytes.slice(i, i + 3),
+                    ...(bytes[i + 3] === 255 ? [] : [bytes[i + 3]]),
+                  ]
+                    .map((value) => value.toString(16).padStart(2, "0"))
+                    .join(""),
+          );
+        drawing = new StudioDrawing({
+          version: 1,
+          projectId: crypto.randomUUID(),
+          name: file.name.replace(/\.png$/i, "").slice(0, 80),
+          size: n,
+          pixels,
+        });
+        name.value = drawing.project.name;
+        size.value = n;
+        cursor = { x: 0, y: 0 };
+        changed();
+        message(
+          `PNG importado como novo projeto ${n} × ${n}, mantendo proporção e transparência.`,
+        );
+      } finally {
+        image.close();
+      }
+    } catch (error) {
+      message(error.message);
+    }
+  };
   const undo = action("seta", "Desfazer", () => {
     if (drawing.undo()) changed();
   });

@@ -489,3 +489,9 @@ export function createSpider() {
   };
   return host;
 }
+
+export async function flushSpiderForBackup() {
+  await saveQueue;
+  if (savedRevision < revision)
+    throw new Error("Salve a partida pendente antes de continuar.");
+}

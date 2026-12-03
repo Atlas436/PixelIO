@@ -250,3 +250,4 @@
     padding: 4px 8px;
   }
 }
+.studio-library {flex-shrink:0;max-height:200px;overflow:auto;padding:10px;border-bottom:1px solid var(--line);font-size:12px;}.studio-library h4{margin:0 0 8px;}.studio-library button{padding:8px;border:1px solid var(--line);margin:4px;font-size:11px;}
