@@ -279,3 +279,21 @@ Nas abas **YouTube** e **Spotify**, informe um link e um nome opcional, depois u
 Em Notas, **Negrito**, **Título do texto** e **Lista** aplicam marcações simples ao texto selecionado ou à linha atual. **Visualizar nota** alterna a prévia formatada. O texto continua editável como texto puro; `.txt` mantém as marcações, e **Exportar com imagens** cria HTML com títulos, listas e negrito. HTML digitado na nota é escapado, não executado.
 
 `npm run test:improvements` cobre a formatação segura, recuperação pela lixeira, biblioteca e importação com alpha, favoritos persistidos, exportação e restauração em outro perfil preservando dados anteriores, rejeição de arquivos inválidos, restauração sem substituir os atuais e reversão de uma falha simulada no segundo banco.
+
+### Acessibilidade, espaço e primeiros passos
+
+Em **Configurações → Acessibilidade**, escolha texto padrão, maior ou muito maior, alto contraste e redução de animações. Os textos da interface usam unidades relativas, preservando o tamanho original na opção padrão; a grade e os pixels do Studio continuam intactos. A preferência de movimento reduzido do sistema também é respeitada. As opções são persistidas localmente e incluídas nos novos backups; backups anteriores continuam aceitos. Se o navegador bloquear o salvamento, a preferência funciona durante a sessão e a interface avisa.
+
+**Armazenamento neste navegador** mostra `navigator.storage.estimate()`: uso e cota estimados para a origem do site, incluindo IndexedDB e eventuais caches. Não corresponde ao espaço livre do computador. A consulta é atualizada ao abrir, a cada 15 segundos enquanto Configurações estiver aberta e pelo botão Atualizar. A partir de 80% da cota, o painel recomenda exportar um backup e revisar a Lixeira. Uma verificação na entrada e a cada minuto também gera uma notificação por sessão, sem interromper o usuário. Navegadores sem estimativa ou com falha mostram uma mensagem, sem bloquear os apps. A cota pode variar e os valores não garantem que uma gravação será aceita.
+
+No primeiro acesso, um convite opcional abre um passeio de cinco passos. **Agora não**, **Pular passeio** ou Escape dispensam o convite neste navegador. **Configurações → Conhecer o Pixel.OI** permite refazê-lo. O passeio tem navegação por teclado e mantém o foco dentro da janela enquanto estiver aberto.
+
+Na entrada da **Spider**, a partida salva aparece antes das dificuldades, com sequências, pontos e jogadas. **Continuar partida** retoma exatamente o estado salvo; escolher outra dificuldade ainda pede confirmação antes de substituir uma partida em andamento.
+
+### Novas ferramentas do Studio
+
+- **Conta-gotas (I):** seleciona a cor RGB de um pixel e volta ao Lápis. Num pixel transparente, informa que é possível usar a Borracha; em cores com transparência parcial, novas pinceladas usam a cor opaca.
+- **Linha (L)** e **Retângulo (R):** mostram uma prévia ao arrastar e geram uma única ação no histórico. Retângulo desenha o contorno. Pelo teclado, Espaço marca o início; mova com as setas e pressione Espaço para concluir. Escape cancela o início marcado.
+- **Espelhar horizontalmente/verticalmente:** inverte a arte inteira, preservando a transparência e permitindo Desfazer/Refazer.
+
+Validação adicional: `npm run test:usability` cobre formas e espelhamento, passeio e foco, persistência das preferências, espaço/alertas/falhas, tela pequena, ferramentas do Studio e retomada da Spider. Como nos demais testes de navegador, use `PIXEL_URL` para apontar para o servidor local.

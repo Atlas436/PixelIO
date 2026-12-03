@@ -50,8 +50,8 @@ const appHelp = {
     "Como salvo minha partida?",
   ],
   settings: [
-    "Personalizar a barra",
-    "Em Configurações, ative Ocultar automaticamente. A barra aparece ao levar o mouse à borda inferior, tocar na alça ou pressionar Alt + T. Notificações internas também a mostram por alguns segundos. A opção fica salva neste navegador quando o armazenamento está disponível.",
+    "Personalizar a interface",
+    "Em Configurações, ative Ocultar automaticamente. A barra aparece ao levar o mouse à borda inferior, tocar na alça ou pressionar Alt + T. Notificações internas também a mostram por alguns segundos. A opção fica salva neste navegador quando o armazenamento está disponível. Acessibilidade permite aumentar textos, melhorar o contraste e reduzir animações. Armazenamento mostra uma estimativa do uso e avisa a partir de 80% do limite. Conhecer o Pixel.OI reabre o passeio inicial.",
     "Como mostro a barra de tarefas?",
   ],
   terminal: [
@@ -66,7 +66,7 @@ const appHelp = {
   ],
   studio: [
     "Criar pixel art no Studio",
-    "No Pixel Studio, desenhe com Lápis, Borracha e Preencher em telas de 16, 32 ou 64 pixels. Use a paleta ou escolha uma cor, ajuste o zoom e ligue a grade. Desfazer e Refazer guardam até 60 ações nesta janela. Os desenhos são salvos automaticamente neste navegador. Meus projetos abre artes antigas, e Importar PNG cria um projeto mantendo proporção e transparência. Salvar na Galeria cria uma cópia PNG também em Arquivos; Baixar PNG exporta uma cópia transparente, com opção de ampliar sem borrar. Novo desenho guarda o anterior em Meus projetos.",
+    "No Pixel Studio, desenhe com Lápis, Borracha, Preencher, Linha e Retângulo em telas de 16, 32 ou 64 pixels. Use a paleta ou escolha uma cor, ajuste o zoom e ligue a grade. Conta-gotas seleciona a cor de um pixel; Espelhar horizontalmente ou verticalmente inverte a arte e pode ser desfeito. Linha e Retângulo mostram uma prévia ao arrastar; no teclado, Espaço marca os dois extremos. Desfazer e Refazer guardam até 60 ações nesta janela. Os desenhos são salvos automaticamente neste navegador. Meus projetos abre artes antigas, e Importar PNG cria um projeto mantendo proporção e transparência. Salvar na Galeria cria uma cópia PNG também em Arquivos; Baixar PNG exporta uma cópia transparente, com opção de ampliar sem borrar. Novo desenho guarda o anterior em Meus projetos.",
     "Como importo uma imagem?",
   ],
   assistant: [
@@ -257,7 +257,7 @@ export function getGuideAnswer(question, contextId = null) {
     );
   }
   if (
-    /\b(barra|configuracao|configuracoes|ocultar|notificacao|notificacoes)\b/.test(
+    /\b(barra|configuracao|configuracoes|ocultar|notificacao|notificacoes|acessibilidade|contraste|animacoes|armazenamento|espaco|passeio)\b/.test(
       q,
     )
   )

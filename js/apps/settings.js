@@ -1,3 +1,6 @@
+import { setupAccessibilityUI } from "../shared/accessibility.js";
+import { setupStorageUsage } from "../shared/storage-usage.js";
+import { showTour } from "../shared/tour.js";
 import { setupBackupUI } from "../shared/backup-ui.js";
 import { pixelArt } from "../shared/assets.js";
 
@@ -60,6 +63,18 @@ export function createSettings() {
   content.addEventListener("focusin", () => {
     input.checked = getAutoHide();
   });
-  content.dispose = setupBackupUI(content);
+  const disposeAccessibility = setupAccessibilityUI(content);
+  const disposeStorage = setupStorageUsage(content);
+  const tour = document.createElement("button");
+  tour.type = "button";
+  tour.textContent = "Conhecer o Pixel.OI";
+  tour.onclick = showTour;
+  content.append(tour);
+  const disposeBackup = setupBackupUI(content);
+  content.dispose = () => {
+    disposeAccessibility();
+    disposeStorage();
+    disposeBackup();
+  };
   return content;
 }

@@ -1,8 +1,14 @@
+import { monitorStorage } from "./shared/storage-usage.js";
+import { notifyApp } from "./shared/notifications.js";
+import { setupAccessibility } from "./shared/accessibility.js";
+import { offerTour, closeTour } from "./shared/tour.js";
 import { apps } from "./system/apps.js";
 import { decorateButton } from "./shared/assets.js";
 import { setupDesktop } from "./system/desktop.js";
 import { setupTaskbar } from "./system/taskbar.js";
 import { WindowManager } from "./system/windows.js";
+
+setupAccessibility();
 
 const welcome = document.querySelector("#welcome");
 const boot = document.querySelector("#boot");
@@ -10,6 +16,7 @@ const system = document.querySelector("#system");
 const start = document.querySelector("#start");
 let taskbar;
 let bootTimer;
+let stopStorageMonitor;
 const manager = new WindowManager(
   document.querySelector("#workspace"),
   document.querySelector("#windows"),
@@ -39,6 +46,8 @@ system.addEventListener("pixel:prepare-data-import", () => manager.closeAll());
 
 function shutdown() {
   clearInterval(bootTimer);
+  closeTour();
+  stopStorageMonitor?.();
   manager.closeAll();
   taskbar.closePanels();
   taskbar.reset();
@@ -73,6 +82,11 @@ start.addEventListener("click", () => {
     system.hidden = false;
     taskbar.reset();
     manager.fitAll();
+    offerTour();
+    stopStorageMonitor?.();
+    stopStorageMonitor = monitorStorage((message) =>
+      notifyApp("settings", message),
+    );
     document.querySelector("#menu-toggle").focus();
   }, 180);
 });

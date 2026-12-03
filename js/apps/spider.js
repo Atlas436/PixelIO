@@ -407,8 +407,9 @@ export function createSpider() {
     home.setAttribute("aria-label", "Início da Spider");
     home.innerHTML = `
       <div class="spider-home-heading"><img src="${back}" alt="" draggable="false"><div><p class="eyebrow">PIXEL.OI / JOGOS</p><h3>Spider</h3><p>Escolha seu próximo desafio.</p></div></div>
-      <div class="spider-modes" aria-label="Escolher dificuldade"></div>
       <div class="spider-resume"></div>
+      <h4>Começar outra partida</h4>
+      <div class="spider-modes" aria-label="Escolher dificuldade"></div>
       <section class="spider-start-confirm" hidden aria-label="Confirmar nova partida"><p role="status"></p><div><button type="button" data-start="no">Cancelar</button><button type="button" data-start="yes">Começar nova partida</button></div></section>
       <p class="spider-home-note">Dez colunas. Oito sequências. Cada naipe conta.<br>Monte sequências do mesmo naipe, de Rei até Ás.</p>`;
     const confirmation = home.querySelector(".spider-start-confirm");
@@ -455,7 +456,12 @@ export function createSpider() {
       resume.textContent = `Continuar partida · ${mode.name} · ${game.moves} ${game.moves === 1 ? "jogada" : "jogadas"}`;
       resume.setAttribute("aria-label", "Continuar partida");
       resume.addEventListener("click", showTable);
-      home.querySelector(".spider-resume").append(resume);
+      const summary = document.createElement("p");
+      summary.className = "spider-resume-summary";
+      summary.textContent = game.won
+        ? "Você concluiu esta partida! Pode rever a mesa ou escolher um novo desafio."
+        : `Sua partida está guardada: ${game.completed.length}/8 sequências completas · ${game.score} pontos. Continue ou escolha abaixo uma dificuldade para começar outra.`;
+      home.querySelector(".spider-resume").append(summary, resume);
     }
     function cancel() {
       confirmation.hidden = true;
@@ -477,7 +483,10 @@ export function createSpider() {
       }
     });
     view.replaceChildren(home);
-    home.querySelector("button").focus({ preventScroll: true });
+    (
+      home.querySelector(".spider-resume-button") ||
+      home.querySelector("button")
+    ).focus({ preventScroll: true });
   }
   view.textContent = "Carregando partida…";
   loadGame().then(() => {

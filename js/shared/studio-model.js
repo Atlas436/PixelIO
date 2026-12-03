@@ -104,6 +104,26 @@ export class StudioDrawing {
       stack.push([cx - 1, cy], [cx + 1, cy], [cx, cy - 1], [cx, cy + 1]);
     }
   }
+  rectangle(from, to, color) {
+    if (!this.contains(from.x, from.y) || !this.contains(to.x, to.y)) return;
+    this.line(from, { x: to.x, y: from.y }, color);
+    this.line({ x: to.x, y: from.y }, to, color);
+    this.line(to, { x: from.x, y: to.y }, color);
+    this.line({ x: from.x, y: to.y }, from, color);
+  }
+  mirror(axis) {
+    if (!["horizontal", "vertical"].includes(axis))
+      throw new Error("Eixo inválido.");
+    const { size, pixels } = this.project;
+    this.project.pixels = pixels.map((_, index) => {
+      const x = index % size,
+        y = Math.floor(index / size);
+      return pixels[
+        (axis === "vertical" ? size - 1 - y : y) * size +
+          (axis === "horizontal" ? size - 1 - x : x)
+      ];
+    });
+  }
   undo() {
     if (!this.undoStack.length) return false;
     this.redoStack.push([...this.project.pixels]);

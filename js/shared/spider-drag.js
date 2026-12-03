@@ -133,7 +133,10 @@ export function setupSpiderDrag(root, { canMove, onDrop, onInvalid }) {
     if (!movingGhost) return;
     settlingGhost = movingGhost;
     settlingCards = originals;
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (
+      document.documentElement.dataset.reduceMotion !== "true" &&
+      !matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
       movingGhost.style.transition = "transform 140ms ease-out";
       movingGhost.style.transform = `translate3d(${destination.left - current.rect.left}px, ${destination.top - current.rect.top}px, 0)`;
     }
@@ -144,7 +147,10 @@ export function setupSpiderDrag(root, { canMove, onDrop, onInvalid }) {
         settlingGhost = null;
         settlingCards = [];
       },
-      matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 150,
+      document.documentElement.dataset.reduceMotion === "true" ||
+        matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? 0
+        : 150,
     );
   });
   root.addEventListener("pointercancel", cancel);

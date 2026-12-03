@@ -1,3 +1,8 @@
+import {
+  accessibilityKey,
+  getAccessibility,
+  validAccessibility,
+} from "./accessibility.js";
 import { flushNotesForBackup } from "../apps/notes.js";
 import { flushSpiderForBackup } from "../apps/spider.js";
 import { flushStudio, hasUnsavedStudio } from "./studio-storage.js";
@@ -191,7 +196,7 @@ export async function createBackup() {
       studio: studio.projects,
       spider: spider.games.find((r) => r.key === "current")?.value || null,
       music: getMusicLibrary(),
-      preferences: { autoHide },
+      preferences: { autoHide, accessibility: getAccessibility() },
     },
   };
   const encoded = await pack(backup, { bytes: 0 });
@@ -314,6 +319,11 @@ export async function parseBackup(file) {
   data.music = validateMusicItems(data.music);
   if (typeof data.preferences?.autoHide !== "boolean")
     fail("Preferências inválidas.");
+  if (
+    data.preferences.accessibility !== undefined &&
+    !validAccessibility(data.preferences.accessibility)
+  )
+    fail("Preferências de acessibilidade inválidas.");
   return { format: raw.format, version: 1, createdAt: raw.createdAt, data };
 }
 export function backupSummary(backup) {
@@ -451,7 +461,8 @@ export async function restoreBackup(backup, { replaceCurrent = true } = {}) {
     },
     done = [];
   const oldMusic = localStorage.getItem(musicLibraryKey),
-    oldPref = localStorage.getItem("pixel-oi:taskbar-autohide");
+    oldPref = localStorage.getItem("pixel-oi:taskbar-autohide"),
+    oldAccessibility = localStorage.getItem(accessibilityKey);
   const music = validateMusicItems(JSON.parse(oldMusic || "[]")),
     merged = [...music];
   for (const item of d.music)
@@ -469,6 +480,11 @@ export async function restoreBackup(backup, { replaceCurrent = true } = {}) {
         await writeChanges(schemas[key], changes[key]);
         done.push(key);
       }
+    if (d.preferences.accessibility)
+      localStorage.setItem(
+        accessibilityKey,
+        JSON.stringify(d.preferences.accessibility),
+      );
     localStorage.setItem(musicLibraryKey, JSON.stringify(merged));
     localStorage.setItem(
       "pixel-oi:taskbar-autohide",
@@ -489,6 +505,8 @@ export async function restoreBackup(backup, { replaceCurrent = true } = {}) {
       }
     }
     try {
+      if (oldAccessibility === null) localStorage.removeItem(accessibilityKey);
+      else localStorage.setItem(accessibilityKey, oldAccessibility);
       if (oldMusic === null) localStorage.removeItem(musicLibraryKey);
       else localStorage.setItem(musicLibraryKey, oldMusic);
       if (oldPref === null)

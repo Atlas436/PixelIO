@@ -15,7 +15,7 @@ import { createDocumentDialog } from "../shared/document-dialog.js";
 export function createStudio() {
   const root = document.createElement("div");
   root.className = "studio-app document-app";
-  root.innerHTML = `<div class="studio-shell"><header class="studio-heading"><p class="eyebrow">PIXEL.OI / STUDIO</p><h3>Do primeiro pixel à sua próxima ideia.</h3><p>Desenhe com mouse, toque ou teclado. Fundo transparente; salvamento local automático.</p></header><div class="studio-actions document-toolbar"></div><div class="studio-layout"><aside class="studio-tools"><label>Nome do desenho<input id="studio-name" maxlength="80" value="Meu desenho"></label><label>Nova tela<select id="studio-size"><option value="16">16 × 16</option><option value="32" selected>32 × 32</option><option value="64">64 × 64</option></select></label><div class="studio-tool-buttons" aria-label="Ferramentas"></div><label>Cor<input id="studio-color" type="color" value="#94d2d4"></label><div class="studio-palette" aria-label="Paleta de cores"></div><label>Zoom<select id="studio-zoom"><option value="4">4×</option><option value="8">8×</option><option value="12">12×</option><option value="16" selected>16×</option><option value="24">24×</option></select></label><label class="studio-grid-option"><input id="studio-grid" type="checkbox" checked> Mostrar grade</label><label>Exportação PNG<select id="studio-export-scale"><option value="1">Tamanho original (1×)</option><option value="4">Ampliado (4×)</option><option value="8">Ampliado (8×)</option></select></label><p class="studio-dimensions"></p></aside><div class="studio-workspace"><div class="studio-scroll"><div class="studio-surface"><canvas id="studio-canvas" tabindex="0" role="application" aria-label="Tela de desenho. Use setas para mover e Espaço para pintar." aria-describedby="studio-help"></canvas><div class="studio-grid" aria-hidden="true"></div><div class="studio-cursor" aria-hidden="true"></div></div></div><p class="studio-position" role="status"></p><p id="studio-help">P: lápis · B: borracha · F: preencher · Ctrl/Cmd + Z: desfazer · Ctrl/Cmd + Shift + Z: refazer. No teclado, setas movem e Espaço pinta.</p></div></div><p class="studio-message" role="status">Abrindo seu desenho…</p><p class="studio-save-state" role="status"></p></div>`;
+  root.innerHTML = `<div class="studio-shell"><header class="studio-heading"><p class="eyebrow">PIXEL.OI / STUDIO</p><h3>Do primeiro pixel à sua próxima ideia.</h3><p>Desenhe com mouse, toque ou teclado. Fundo transparente; salvamento local automático.</p></header><div class="studio-actions document-toolbar"></div><div class="studio-layout"><aside class="studio-tools"><label>Nome do desenho<input id="studio-name" maxlength="80" value="Meu desenho"></label><label>Nova tela<select id="studio-size"><option value="16">16 × 16</option><option value="32" selected>32 × 32</option><option value="64">64 × 64</option></select></label><div class="studio-tool-buttons" aria-label="Ferramentas"></div><label>Cor<input id="studio-color" type="color" value="#94d2d4"></label><div class="studio-palette" aria-label="Paleta de cores"></div><label>Zoom<select id="studio-zoom"><option value="4">4×</option><option value="8">8×</option><option value="12">12×</option><option value="16" selected>16×</option><option value="24">24×</option></select></label><label class="studio-grid-option"><input id="studio-grid" type="checkbox" checked> Mostrar grade</label><label>Exportação PNG<select id="studio-export-scale"><option value="1">Tamanho original (1×)</option><option value="4">Ampliado (4×)</option><option value="8">Ampliado (8×)</option></select></label><p class="studio-dimensions"></p></aside><div class="studio-workspace"><div class="studio-scroll"><div class="studio-surface"><canvas id="studio-canvas" tabindex="0" role="application" aria-label="Tela de desenho. Use setas para mover e Espaço para pintar." aria-describedby="studio-help"></canvas><div class="studio-grid" aria-hidden="true"></div><div class="studio-cursor" aria-hidden="true"></div></div></div><p class="studio-position" role="status"></p><p id="studio-help">P: lápis · B: borracha · F: preencher · I: conta-gotas · L: linha · R: retângulo · Ctrl/Cmd + Z: desfazer · Ctrl/Cmd + Shift + Z: refazer. No teclado, setas movem e Espaço pinta. Linha/retângulo: Espaço marca o início e o fim; Escape cancela.</p></div></div><p class="studio-message" role="status">Abrindo seu desenho…</p><p class="studio-save-state" role="status"></p></div>`;
   const shell = root.querySelector(".studio-shell"),
     dialog = createDocumentDialog(root, shell),
     canvas = root.querySelector("canvas"),
@@ -31,6 +31,7 @@ export function createStudio() {
     disposed = false,
     tool = "pencil",
     stroke = null,
+    shapeAnchor = null,
     cursor = { x: 0, y: 0 };
   const controls = [];
   const message = (text) => {
@@ -298,6 +299,7 @@ export function createStudio() {
     );
   }
   function chooseTool(value) {
+    shapeAnchor = null;
     tool = value;
     for (const b of root.querySelectorAll("[data-tool]"))
       b.setAttribute("aria-pressed", String(b.dataset.tool === tool));
@@ -306,6 +308,9 @@ export function createStudio() {
     ["pencil", "Lápis", "editar"],
     ["eraser", "Borracha", "excluir"],
     ["fill", "Preencher", "colar"],
+    ["picker", "Conta-gotas", "editar"],
+    ["line", "Linha", "editar"],
+    ["rectangle", "Retângulo", "editar"],
   ]) {
     const b = action(
       icon,
@@ -314,6 +319,36 @@ export function createStudio() {
       root.querySelector(".studio-tool-buttons"),
     );
     b.dataset.tool = value;
+  }
+  for (const [axis, label] of [
+    ["horizontal", "Espelhar horizontalmente"],
+    ["vertical", "Espelhar verticalmente"],
+  ]) {
+    action("seta", label, () => {
+      drawing.begin();
+      drawing.mirror(axis);
+      if (drawing.commit()) changed();
+      message("Desenho espelhado. Use Desfazer para voltar.");
+    });
+  }
+  function pick(at) {
+    const pixel = drawing.project.pixels[at.y * drawing.project.size + at.x];
+    if (!pixel) {
+      message("Este pixel é transparente. Use Borracha para apagar.");
+      return;
+    }
+    color.value = pixel.slice(0, 7);
+    renderPalette();
+    chooseTool("pencil");
+    message(
+      "Cor selecionada: " +
+        color.value +
+        ". Lápis ativo; novos pixels usam cor opaca.",
+    );
+  }
+  function shape(from, to, ink) {
+    if (tool === "rectangle") drawing.rectangle(from, to, ink);
+    else drawing.line(from, to, ink);
   }
   const palette = [
     "#1f1833",
@@ -380,6 +415,7 @@ export function createStudio() {
     position();
   }
   function changed() {
+    shapeAnchor = null;
     updateStudioDraft(drawing.snapshot());
     render();
   }
@@ -391,6 +427,8 @@ export function createStudio() {
     )
       return;
     const id = stroke.id;
+    if (event?.type === "pointercancel" && stroke.base)
+      drawing.project.pixels = stroke.base;
     stroke = null;
     if (canvas.hasPointerCapture(id)) canvas.releasePointerCapture(id);
     if (drawing.commit()) changed();
@@ -410,6 +448,12 @@ export function createStudio() {
     event.preventDefault();
     canvas.focus();
     cursor = at;
+    if (tool === "picker") {
+      pick(at);
+      position();
+      return;
+    }
+    shapeAnchor = null;
     drawing.begin();
     const ink = tool === "eraser" ? null : color.value;
     if (tool === "fill") {
@@ -418,7 +462,16 @@ export function createStudio() {
       else render();
       return;
     }
-    stroke = { id: event.pointerId, last: at, ink };
+    stroke = {
+      id: event.pointerId,
+      last: at,
+      ink,
+      origin: at,
+      base: ["line", "rectangle"].includes(tool)
+        ? [...drawing.project.pixels]
+        : null,
+    };
+
     canvas.setPointerCapture(event.pointerId);
     drawing.set(at.x, at.y, ink);
     render();
@@ -431,7 +484,10 @@ export function createStudio() {
       return;
     }
     cursor = at;
-    if (stroke.last) drawing.line(stroke.last, at, stroke.ink);
+    if (stroke.base) {
+      drawing.project.pixels = [...stroke.base];
+      shape(stroke.origin, at, stroke.ink);
+    } else if (stroke.last) drawing.line(stroke.last, at, stroke.ink);
     else drawing.set(at.x, at.y, stroke.ink);
     stroke.last = at;
     render();
@@ -441,6 +497,12 @@ export function createStudio() {
   canvas.addEventListener("keydown", (event) => {
     if (!drawing) return;
     finishStroke();
+    if (event.key === "Escape" && shapeAnchor) {
+      event.preventDefault();
+      shapeAnchor = null;
+      message("Forma cancelada.");
+      return;
+    }
     if (
       event.key.startsWith("Arrow") &&
       !event.altKey &&
@@ -479,9 +541,23 @@ export function createStudio() {
       !event.altKey
     ) {
       event.preventDefault();
+      if (tool === "picker") {
+        pick(cursor);
+        return;
+      }
+      if (["line", "rectangle"].includes(tool) && !shapeAnchor) {
+        shapeAnchor = { ...cursor };
+        message(
+          "Início marcado. Mova com as setas e pressione Espaço para terminar; Escape cancela.",
+        );
+        return;
+      }
       drawing.begin();
       const ink = tool === "eraser" ? null : color.value;
-      if (tool === "fill") drawing.fill(cursor.x, cursor.y, ink);
+      if (shapeAnchor) {
+        shape(shapeAnchor, cursor, ink);
+        shapeAnchor = null;
+      } else if (tool === "fill") drawing.fill(cursor.x, cursor.y, ink);
       else drawing.set(cursor.x, cursor.y, ink);
       if (drawing.commit()) changed();
       else render();
@@ -508,11 +584,20 @@ export function createStudio() {
       !event.ctrlKey &&
       !event.metaKey &&
       !event.altKey &&
-      ["p", "b", "f"].includes(key)
+      ["p", "b", "f", "i", "l", "r"].includes(key)
     ) {
       event.preventDefault();
       finishStroke();
-      chooseTool({ p: "pencil", b: "eraser", f: "fill" }[key]);
+      chooseTool(
+        {
+          p: "pencil",
+          b: "eraser",
+          f: "fill",
+          i: "picker",
+          l: "line",
+          r: "rectangle",
+        }[key],
+      );
     }
   });
   name.oninput = () => {

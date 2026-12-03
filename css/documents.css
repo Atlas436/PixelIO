@@ -17,16 +17,16 @@
   padding: 20px 22px 14px;
 }
 .document-heading .eyebrow {
-  font-size: 9px;
+  font-size: 0.6428571rem;
   letter-spacing: 2px;
   margin-bottom: 8px;
 }
 .document-heading h3 {
-  font-size: 24px;
+  font-size: 1.714286rem;
   margin: 0 0 8px;
 }
 .document-heading > p:last-child {
-  font-size: 11px;
+  font-size: 0.7857143rem;
   color: var(--muted);
   margin: 0;
   line-height: 1.6;
@@ -44,7 +44,7 @@
 .file-rename .pixel-button {
   padding: 5px 9px;
   height: 36px;
-  font-size: 10px;
+  font-size: 0.7142857rem;
   gap: 6px;
 }
 .document-toolbar .pixel-art,
@@ -74,7 +74,7 @@
   padding: 12px;
   display: block;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 0.7142857rem;
 }
 .document-search input {
   display: block;
@@ -85,7 +85,7 @@
   background: var(--base);
   border: 1px solid var(--line);
   color: var(--text);
-  font-size: 11px;
+  font-size: 0.7857143rem;
 }
 .notes-list,
 .files-list {
@@ -106,7 +106,7 @@
   background: #94d2d40b;
 }
 .document-list-button strong {
-  font-size: 12px;
+  font-size: 0.8571429rem;
   font-weight: normal;
   display: block;
   color: var(--text);
@@ -114,7 +114,7 @@
   line-height: 1.5;
 }
 .document-list-button > span {
-  font-size: 10px;
+  font-size: 0.7142857rem;
   color: var(--muted);
   line-height: 1.6;
   display: block;
@@ -129,7 +129,7 @@
 .notes-empty {
   color: var(--muted);
   line-height: 1.8;
-  font-size: 12px;
+  font-size: 0.8571429rem;
   padding: 30px 24px;
 }
 .notes-editor {
@@ -143,7 +143,7 @@
 }
 .notes-editor > label:not(.sr-only) {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 0.7142857rem;
 }
 #note-title {
   padding: 8px 0 12px;
@@ -151,7 +151,7 @@
   border-bottom: 1px solid var(--line);
   background: transparent;
   color: var(--normal);
-  font-size: 20px;
+  font-size: 1.428571rem;
   width: 100%;
   min-width: 0;
 }
@@ -164,19 +164,19 @@
   background: transparent;
   color: var(--text);
   font: inherit;
-  font-size: 13px;
+  font-size: 0.9285714rem;
   line-height: 1.8;
   padding: 10px 0;
 }
 .notes-count {
-  font-size: 10px;
+  font-size: 0.7142857rem;
   color: var(--muted);
 }
 .document-status {
   margin: 0;
   padding: 12px 20px;
   border-top: 1px solid var(--line);
-  font-size: 11px;
+  font-size: 0.7857143rem;
   line-height: 1.6;
   min-height: 42px;
   color: var(--normal);
@@ -184,7 +184,7 @@
 }
 .document-empty {
   padding: 16px;
-  font-size: 11px;
+  font-size: 0.7857143rem;
   line-height: 1.8;
   color: var(--muted);
 }
@@ -193,7 +193,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 11px;
+  font-size: 0.7857143rem;
   color: var(--normal);
   border: 1px solid var(--normal);
   padding: 8px 12px;
@@ -233,13 +233,13 @@
   min-width: 0;
 }
 .file-details h4 {
-  font-size: 16px;
+  font-size: 1.142857rem;
   color: var(--normal);
   margin: 0 0 10px;
   overflow-wrap: anywhere;
 }
 .file-meta {
-  font-size: 10px;
+  font-size: 0.7142857rem;
   color: var(--muted);
   line-height: 1.7;
 }
@@ -253,7 +253,7 @@
   padding: 12px;
   border: 1px solid var(--line);
   background: var(--base);
-  font-size: 11px;
+  font-size: 0.7857143rem;
   color: var(--muted);
   line-height: 1.8;
   overflow-wrap: anywhere;
@@ -281,7 +281,7 @@
 .file-rename label {
   width: 100%;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 0.7142857rem;
 }
 .file-rename input {
   flex: 1;
@@ -291,7 +291,7 @@
   background: var(--base);
   border: 1px solid var(--line);
   color: var(--text);
-  font-size: 12px;
+  font-size: 0.8571429rem;
 }
 .document-dialog {
   position: absolute;
@@ -309,12 +309,12 @@
   border: 1px solid var(--normal);
 }
 .document-dialog h3 {
-  font-size: 20px;
+  font-size: 1.428571rem;
   margin-top: 0;
 }
 .document-dialog p {
   color: var(--muted);
-  font-size: 12px;
+  font-size: 0.8571429rem;
   line-height: 1.8;
   overflow-wrap: anywhere;
 }
@@ -322,7 +322,7 @@
   padding: 10px 14px;
   color: var(--normal);
   border: 1px solid var(--line);
-  font-size: 12px;
+  font-size: 0.8571429rem;
   margin: 6px 10px 0 0;
 }
 @media (max-width: 600px) {
@@ -330,7 +330,7 @@
     padding: 14px 16px;
   }
   .document-heading h3 {
-    font-size: 20px;
+    font-size: 1.428571rem;
   }
   .document-toolbar {
     padding: 8px 10px;
@@ -366,11 +366,11 @@
     gap: 6px;
   }
   #note-title {
-    font-size: 17px;
+    font-size: 1.214286rem;
     padding: 5px 0 8px;
   }
   #note-body {
-    font-size: 12px;
+    font-size: 0.8571429rem;
   }
   .files-layout {
     grid-template-columns: minmax(0, 1fr);
@@ -385,7 +385,7 @@
   }
   .document-status {
     padding: 9px 12px;
-    font-size: 10px;
+    font-size: 0.7142857rem;
   }
 }
 
@@ -402,7 +402,7 @@
 .files-path button {
   padding: 5px 8px;
   white-space: nowrap;
-  font-size: 11px;
+  font-size: 0.7857143rem;
   color: var(--muted);
   max-width: 220px;
   overflow: hidden;
@@ -428,7 +428,7 @@
 .new-folder-form label {
   width: 100%;
   color: var(--normal);
-  font-size: 11px;
+  font-size: 0.7857143rem;
 }
 .new-folder-form input {
   flex: 1;
@@ -437,13 +437,13 @@
   border: 1px solid var(--line);
   padding: 10px;
   color: var(--text);
-  font-size: 12px;
+  font-size: 0.8571429rem;
 }
 .new-folder-form button {
   padding: 10px 12px;
   color: var(--normal);
   border: 1px solid var(--line);
-  font-size: 11px;
+  font-size: 0.7857143rem;
 }
 .files-list .folder-entry {
   display: grid;
@@ -470,7 +470,7 @@
 .file-move label {
   width: 100%;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 0.7142857rem;
 }
 .file-move select {
   flex: 1;
@@ -481,11 +481,11 @@
   border: 1px solid var(--line);
   color: var(--text);
   font: inherit;
-  font-size: 11px;
+  font-size: 0.7857143rem;
 }
 .file-move .pixel-button {
   padding: 5px 10px;
-  font-size: 10px;
+  font-size: 0.7142857rem;
   height: 36px;
 }
 .file-move .pixel-art {
@@ -534,7 +534,7 @@
   min-width: 0;
   overflow-wrap: anywhere;
   font: inherit;
-  font-size: 11px;
+  font-size: 0.7857143rem;
 }
 .gallery-thumb:hover,
 .gallery-thumb[aria-pressed="true"] {
@@ -556,7 +556,7 @@
   border-left: 1px solid var(--line);
   min-width: 0;
   overflow-wrap: anywhere;
-  font-size: 12px;
+  font-size: 0.8571429rem;
 }
 .gallery-preview-content > img {
   width: 100%;
@@ -580,7 +580,7 @@
   margin: auto;
 }
 .note-images figcaption {
-  font-size: 11px;
+  font-size: 0.7857143rem;
   margin: 12px 0;
 }
 .note-images button {
@@ -593,7 +593,7 @@
   border: 1px solid var(--line);
   color: var(--normal);
   font: inherit;
-  font-size: 10px;
+  font-size: 0.7142857rem;
 }
 .note-image-picker {
   position: absolute;
@@ -603,7 +603,7 @@
   background: var(--base);
   padding: 16px;
   border: 1px solid var(--normal);
-  font-size: 12px;
+  font-size: 0.8571429rem;
 }
 .note-image-picker > button {
   padding: 10px;
@@ -686,7 +686,7 @@
   align-items: center;
   padding: 8px 16px;
   border-bottom: 1px solid var(--line);
-  font-size: 11px;
+  font-size: 0.7857143rem;
 }
 .files-bulk select {
   max-width: 100%;
@@ -717,13 +717,13 @@
     display: none;
   }
   .files-bulk {
-    font-size: 10px;
+    font-size: 0.7142857rem;
     gap: 6px;
     padding: 8px 10px;
   }
 }
-.trash-panel {flex-shrink:0;max-height:250px;overflow:auto;padding:12px;border-bottom:1px solid var(--line);font-size:11px;}
+.trash-panel {flex-shrink:0;max-height:250px;overflow:auto;padding:12px;border-bottom:1px solid var(--line);font-size: 0.7857143rem;}
 .trash-panel h4 {margin:0 0 8px;color:var(--normal);}.trash-panel p{line-height:1.6;color:var(--muted);}
-.trash-row {display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0;}.trash-row>span{flex:1;min-width:100px;overflow-wrap:anywhere;}.trash-row button{font-size:10px;gap:4px;height:32px;padding:4px;}.trash-row .pixel-art{width:20px;height:20px;}
-.note-preview {flex:1;min-height:100px;overflow-wrap:anywhere;font-size:13px;line-height:1.8;}.note-preview h2{font-size:20px;}.note-preview h3{font-size:17px;}.note-preview h4{font-size:15px;}
-.note-format-help {font-size:10px;color:var(--muted);line-height:1.5;margin:0;}
+.trash-row {display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0;}.trash-row>span{flex:1;min-width:100px;overflow-wrap:anywhere;}.trash-row button{font-size: 0.7142857rem;gap:4px;height:32px;padding:4px;}.trash-row .pixel-art{width:20px;height:20px;}
+.note-preview {flex:1;min-height:100px;overflow-wrap:anywhere;font-size: 0.9285714rem;line-height:1.8;}.note-preview h2{font-size: 1.428571rem;}.note-preview h3{font-size: 1.214286rem;}.note-preview h4{font-size: 1.071429rem;}
+.note-format-help {font-size: 0.7142857rem;color:var(--muted);line-height:1.5;margin:0;}

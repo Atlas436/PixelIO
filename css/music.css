@@ -9,16 +9,16 @@
   padding: 22px 24px 18px;
 }
 .music-heading .eyebrow {
-  font-size: 9px;
+  font-size: 0.6428571rem;
   letter-spacing: 2px;
   margin-bottom: 10px;
 }
 .music-heading h3 {
-  font-size: 26px;
+  font-size: 1.857143rem;
   margin: 0 0 10px;
 }
 .music-heading > p:last-child {
-  font-size: 11px;
+  font-size: 0.7857143rem;
   color: var(--muted);
   margin: 0;
   line-height: 1.6;
@@ -32,7 +32,7 @@
 .music-tabs button {
   padding: 12px 16px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 0.8571429rem;
   border-bottom: 2px solid transparent;
 }
 .music-tabs button[aria-selected="true"] {
@@ -54,7 +54,7 @@
   padding: 8px 14px;
   border: 1px solid var(--normal);
   color: var(--normal);
-  font-size: 12px;
+  font-size: 0.8571429rem;
   cursor: url("../assets/ponteiro.png"), pointer;
 }
 .music-add:hover {
@@ -78,7 +78,7 @@
 }
 .music-note {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 0.7142857rem;
   line-height: 1.8;
   margin: 12px 0;
 }
@@ -89,7 +89,7 @@
   background: var(--base);
 }
 .music-now {
-  font-size: 13px;
+  font-size: 0.9285714rem;
   color: var(--normal);
   overflow-wrap: anywhere;
   margin: 0 0 14px;
@@ -114,7 +114,7 @@
   margin-top: 16px;
 }
 .music-timeline time {
-  font-size: 10px;
+  font-size: 0.7142857rem;
   color: var(--muted);
 }
 .music-timeline input {
@@ -127,7 +127,7 @@
 .music-provider-link {
   display: inline-block;
   margin-top: 14px;
-  font-size: 11px;
+  font-size: 0.7857143rem;
   color: var(--normal);
   text-underline-offset: 3px;
 }
@@ -137,7 +137,7 @@
   margin-top: 16px;
 }
 .music-empty {
-  font-size: 11px;
+  font-size: 0.7857143rem;
   color: var(--muted);
   line-height: 1.8;
   padding: 12px 0;
@@ -157,7 +157,7 @@
   flex: 1;
   min-width: 0;
   padding: 12px 4px;
-  font-size: 12px;
+  font-size: 0.8571429rem;
   text-align: left;
   overflow-wrap: anywhere;
 }
@@ -174,12 +174,12 @@
   min-height: 40px;
   border-top: 1px solid var(--line);
   color: var(--normal);
-  font-size: 11px;
+  font-size: 0.7857143rem;
   line-height: 1.6;
 }
 .music-link-form > label {
   display: block;
-  font-size: 12px;
+  font-size: 0.8571429rem;
   color: var(--normal);
   margin-bottom: 10px;
 }
@@ -194,13 +194,13 @@
   border: 1px solid var(--line);
   background: var(--base);
   color: var(--text);
-  font-size: 12px;
+  font-size: 0.8571429rem;
 }
 .music-link-form button {
   padding: 12px;
   border: 1px solid var(--normal);
   color: var(--normal);
-  font-size: 11px;
+  font-size: 0.7857143rem;
 }
 .music-embed {
   border: 1px dashed var(--line);
@@ -208,7 +208,7 @@
   min-height: 160px;
 }
 .music-embed > p {
-  font-size: 12px;
+  font-size: 0.8571429rem;
   line-height: 1.8;
   color: var(--muted);
   padding: 24px;
@@ -231,7 +231,7 @@
     padding: 16px;
   }
   .music-heading h3 {
-    font-size: 22px;
+    font-size: 1.571429rem;
   }
   .music-tabs {
     padding: 0 12px;
@@ -239,7 +239,7 @@
   }
   .music-tabs button {
     padding: 12px 9px;
-    font-size: 11px;
+    font-size: 0.7857143rem;
   }
   .music-pane {
     padding: 16px;
@@ -280,11 +280,11 @@
 }
 .media-dock-provider {
   color: var(--muted);
-  font-size: 9px;
+  font-size: 0.6428571rem;
   letter-spacing: 1px;
 }
 .media-dock-title {
-  font-size: 12px;
+  font-size: 0.8571429rem;
   color: var(--normal);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -310,7 +310,7 @@
   border-color: transparent;
 }
 .media-dock-open {
-  font-size: 10px;
+  font-size: 0.7142857rem;
   color: var(--normal);
   margin-left: auto;
   padding: 6px;
@@ -328,4 +328,4 @@
 .media-dock-embedded .media-dock-frame {
   height: 100%;
 }
-.music-saved{padding:10px 0;border-top:1px solid var(--line);font-size:12px;}.music-saved h4{color:var(--normal);}.music-saved-row{display:flex;gap:8px;align-items:center;margin:6px 0;}.music-saved-row>button:first-child{flex:1;text-align:left;padding:8px;overflow-wrap:anywhere;}.music-saved-row .pixel-art{width:20px;height:20px;}.music-link-form>.pixel-button{font-size:11px;gap:6px;margin:8px 0;}.music-link-form>.pixel-button .pixel-art{width:22px;height:22px;}
+.music-saved{padding:10px 0;border-top:1px solid var(--line);font-size: 0.8571429rem;}.music-saved h4{color:var(--normal);}.music-saved-row{display:flex;gap:8px;align-items:center;margin:6px 0;}.music-saved-row>button:first-child{flex:1;text-align:left;padding:8px;overflow-wrap:anywhere;}.music-saved-row .pixel-art{width:20px;height:20px;}.music-link-form>.pixel-button{font-size: 0.7857143rem;gap:6px;margin:8px 0;}.music-link-form>.pixel-button .pixel-art{width:22px;height:22px;}

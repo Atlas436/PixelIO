@@ -70,3 +70,11 @@
 - Lixeira compartilhada entre Arquivos e Galeria, com recuperação e exclusão definitiva confirmada.
 - Links favoritos do YouTube/Spotify persistidos, com nomes e reabertura.
 - Notas com negrito, títulos, listas e prévia segura; exportação HTML mantém a formatação.
+
+## Conforto de uso implementado
+
+- Textos maiores, alto contraste e redução de animações em Configurações, com persistência e backup.
+- Estimativa de armazenamento, atualização e aviso a partir de 80% da cota informada pelo navegador.
+- Passeio opcional de primeiro acesso, reaberto pelas Configurações.
+- Resumo da partida Spider e opção de continuar em destaque na entrada.
+- Conta-gotas, linhas, contornos de retângulos e espelhamento com histórico no Studio.
