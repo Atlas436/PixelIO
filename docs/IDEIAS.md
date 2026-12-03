@@ -12,7 +12,7 @@
 
 ## Ordem de desenvolvimento
 
-- Pixel Studio será implementado por último, por sua complexidade. Seu ícone já pode aparecer no desktop.
+- Pixel Studio foi a última etapa de apps e já está implementado como editor de pixel art.
 
 ## Barra e notificações
 
@@ -37,13 +37,13 @@
 - Linguagem Pixel: ajuda, abrir apps, listar, versão, limpar e sobre; histórico com as setas.
 - Sobre com Julia, Lais e Geovanna, proposta, inspiração em desktops antigos/Windows96 e lista de códigos.
 - Artigo do projeto disponível no Sobre e em `docs/artigo/RESUMO.pdf`.
-- Assistente IA implementado como guia local; Pixel Studio permanece por último.
+- Assistente IA implementado como guia local; Pixel Studio concluído como editor de pixel art.
 
 ## Guia do Pixel.OI — implementado
 
 - Assistente com respostas preparadas sobre apps/projeto, sugestões e atalhos.
 - Dicas do último app usado, sem ler documentos e sem API.
-- Pixel Studio é o único aplicativo ainda por desenvolver.
+- Todos os dez apps da primeira versão estão implementados.
 
 ## Janelas ajustáveis — implementado
 
@@ -55,3 +55,10 @@
 - Partida automática em IndexedDB, com até 100 jogadas para desfazer após reabrir o site.
 - Confirmação de salvamento, tentativa manual e indicação de falha sem bloquear o jogo.
 - Backup/exportação dos dados do navegador pode ser uma próxima melhoria.
+
+## Pixel Studio — primeira versão implementada
+
+- Pixel art transparente 16/32/64, lápis, borracha, preenchimento, cores, zoom e grade.
+- Desfazer/refazer, confirmação ao substituir ou limpar e salvamento local do desenho atual.
+- PNG nativo/ampliado com transparência, download e cópias na Galeria/Arquivos.
+- Projetos múltiplos, camadas e importação de imagens podem ser evoluções futuras.

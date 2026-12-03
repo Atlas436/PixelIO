@@ -5,7 +5,7 @@ export function createDocumentDialog(root, shell) {
   }
   return {
     cancel,
-    confirm(title, message) {
+    confirm(title, message, confirmLabel = "Excluir") {
       cancel();
       const previous = document.activeElement;
       return new Promise((resolve) => {
@@ -22,7 +22,7 @@ export function createDocumentDialog(root, shell) {
           yes = document.createElement("button");
         no.type = yes.type = "button";
         no.textContent = "Cancelar";
-        yes.textContent = "Excluir";
+        yes.textContent = confirmLabel;
         const finish = (value) => {
           shell.inert = false;
           overlay.remove();

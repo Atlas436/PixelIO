@@ -1,3 +1,4 @@
+import { createStudio } from "../apps/studio.js";
 import { createGuide } from "../apps/guide.js";
 import { createTerminal } from "../apps/terminal.js";
 import { createAbout } from "../apps/about.js";
@@ -85,6 +86,7 @@ export function placeholder(app) {
 }
 
 export function appContent(app) {
+  if (app.id === "studio") return createStudio();
   if (app.id === "assistant") return createGuide();
   if (app.id === "terminal") return createTerminal();
   if (app.id === "about") return createAbout();

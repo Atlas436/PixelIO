@@ -1,6 +1,6 @@
 # Pixel.OI
 
-Sistema operacional fictício em pixel art, executado inteiramente no navegador. Primeira etapa: apresentação, boot simulado, desktop, menu com dez aplicativos e gerenciador reutilizável de janelas. Agora inclui Paciência Spider com três dificuldades e os aplicativos Música, Notas, Arquivos, Galeria, Terminal e Sobre. Não há servidor de aplicação, autenticação, Supabase ou IA generativa nesta etapa.
+Sistema operacional fictício em pixel art, executado inteiramente no navegador. Primeira etapa: apresentação, boot simulado, desktop, menu com dez aplicativos e gerenciador reutilizável de janelas. Agora inclui Paciência Spider com três dificuldades e os aplicativos Música, Notas, Arquivos, Galeria, Terminal, Sobre e Pixel Studio. Não há servidor de aplicação, autenticação, Supabase ou IA generativa nesta etapa.
 
 ## Executar localmente
 
@@ -32,7 +32,7 @@ Os PNGs foram copiados das pastas BotõesBase, BotõesAdicionais e Tela de Fundo
 
 Os controles usam as imagens normal, hover e pressed existentes. Ícones auxiliares brancos usam máscaras CSS com o PNG original para receber a cor oficial. Ampliamos os botões pixel art com `image-rendering: pixelated`.
 
-Paciência usa o verso das cartas como ícone no desktop e no menu de aplicativos. Configurações usa a engrenagem autoral. Arquivos, Música, Terminal, Notas, Assistente IA, Galeria e Sobre usam os sete PNGs originais fornecidos na pasta `icones` do Drive. Pixel Studio usa a arte criada para o projeto; somente o ícone está integrado, e o aplicativo será implementado por último. Os recortes visuais respeitam a proporção e retiram as margens transparentes por CSS, sem alterar os arquivos originais. O botão de restaurar reutiliza o PNG de maximizar, com rótulo acessível atualizado. As cartas de espadas da pasta Baralho foram importadas com autorização para a Spider. O verso `verso-pixel-oi.png` foi criado para este jogo. Os PNGs originais foram preservados; um recorte por CSS remove somente as margens transparentes na exibição. Falta o 9 de espadas no material fornecido: por enquanto ele é representado por uma carta tipográfica provisória “9 ♠”. Copas, ouros e paus também foram importados para os modos médio e difícil. Os nomes e bytes dos recursos originais foram mantidos.
+Paciência usa o verso das cartas como ícone no desktop e no menu de aplicativos. Configurações usa a engrenagem autoral. Arquivos, Música, Terminal, Notas, Assistente IA, Galeria e Sobre usam os sete PNGs originais fornecidos na pasta `icones` do Drive. Pixel Studio usa a arte criada para o projeto; o editor de pixel art já está implementado. Os recortes visuais respeitam a proporção e retiram as margens transparentes por CSS, sem alterar os arquivos originais. O botão de restaurar reutiliza o PNG de maximizar, com rótulo acessível atualizado. As cartas de espadas da pasta Baralho foram importadas com autorização para a Spider. O verso `verso-pixel-oi.png` foi criado para este jogo. Os PNGs originais foram preservados; um recorte por CSS remove somente as margens transparentes na exibição. Falta o 9 de espadas no material fornecido: por enquanto ele é representado por uma carta tipográfica provisória “9 ♠”. Copas, ouros e paus também foram importados para os modos médio e difícil. Os nomes e bytes dos recursos originais foram mantidos.
 
 Paleta: fundo `#1F1833`, normal `#94D2D4`, hover `#63C2C9`, pressed `#4C93AD`. Relógio, idioma e notificações usam a cor normal. `POR` indica o idioma da interface, sem seletor de tradução nesta etapa.
 
@@ -42,7 +42,7 @@ Clique em Iniciar Pixel.OI e aguarde a simulação visual do boot. No desktop, u
 
 Arraste uma janela pela barra de título. Os controles têm área de 44 px, preservando os PNGs originais. Use-os para minimizar, maximizar/restaurar e fechar; duplo clique no título também maximiza/restaura. A barra de tarefas restaura janelas minimizadas e alterna o foco; clicar no aplicativo ativo o minimiza. Janelas são mantidas na área visível, inclusive ao redimensionar a tela.
 
-Os painéis fecham com Escape ou clique fora. Energia → Encerrar Pixel.OI retorna à apresentação e fecha as janelas. O relógio segue o horário local do navegador. O volume controla os arquivos locais do Música; não altera o volume do computador nem dos players externos. Paciência abre a Spider; Música oferece players e arquivos locais; Notas, Arquivos e Galeria compartilham documentos locais; Configurações contém as preferências da barra. Terminal executa os comandos Pixel e Sobre apresenta o projeto. Assistente IA funciona como guia local do Pixel.OI. Somente o Pixel Studio ainda exibe conteúdo temporário.
+Os painéis fecham com Escape ou clique fora. Energia → Encerrar Pixel.OI retorna à apresentação e fecha as janelas. O relógio segue o horário local do navegador. O volume controla os arquivos locais do Música; não altera o volume do computador nem dos players externos. Paciência abre a Spider; Música oferece players e arquivos locais; Notas, Arquivos e Galeria compartilham documentos locais; Configurações contém as preferências da barra. Terminal executa os comandos Pixel e Sobre apresenta o projeto. Assistente IA funciona como guia local do Pixel.OI. Pixel Studio permite criar pixel art e exportar PNG.
 
 ## Notas e Arquivos
 
@@ -187,7 +187,7 @@ O Terminal usa a linguagem Pixel para controlar os aplicativos da interface:
 | --- | --- |
 | `pixel ajuda` | Mostra os códigos e exemplos. |
 | `pixel abrir <app>` | Abre ou restaura um aplicativo sem duplicar janelas. Exemplo: `pixel abrir musica`. |
-| `pixel listar` | Lista os dez apps e identifica os que ainda estão em desenvolvimento. |
+| `pixel listar` | Lista os dez aplicativos disponíveis. |
 | `pixel versao` | Mostra a versão pública do projeto. |
 | `pixel limpar` | Limpa a saída do Terminal. |
 | `pixel sobre` | Abre a apresentação do projeto. |
@@ -207,7 +207,7 @@ O ícone de Assistente IA (ou `pixel abrir guia` no Terminal) abre um guia espec
 - Apresentação de Julia, Lais e Geovanna, inspiração, versão e artigo completo com PDF.
 - Atalhos nas respostas abrem ou restauram os aplicativos apenas quando clicados, sem duplicar janelas.
 - **Dicas** usa somente o identificador do último app usado, inclusive quando minimizado; é atualizado ao trocar de app e limpo ao encerrar o sistema. Não inspeciona documentos. O guia remove seu listener ao fechar.
-- Assuntos desconhecidos recebem uma explicação dos limites e perguntas alternativas. Pixel Studio é informado como pendente; o guia não afirma converter músicas externas nem recuperar dados apagados.
+- Assuntos desconhecidos recebem uma explicação dos limites e perguntas alternativas. O guia explica o editor Pixel Studio; o guia não afirma converter músicas externas nem recuperar dados apagados.
 
 `js/shared/guide-knowledge.js` contém o conteúdo e a busca por assunto, e `js/apps/guide.js` monta a conversa com texto seguro. `npm run test:guide` verifica perguntas, contexto, limites, atalhos, texto seguro, ausência de requisições de dados, limpeza da sessão e layout no celular. O teste usa o servidor local; `PIXEL_URL` permite escolher outra porta.
 
@@ -237,3 +237,19 @@ O menu desativa o encaixe com área menor que 640 px. Uma janela que já estava 
 O salvamento da Spider usa `js/shared/spider-storage.js`, no banco local `pixel-oi-spider`, separado do banco de documentos para não exigir migração dos arquivos existentes. O carregamento valida o baralho completo e o histórico antes de restaurá-los. Um registro inválido é informado sem impedir uma nova partida. As gravações são sequenciais, e sair com alterações ainda não gravadas pode mostrar o aviso nativo do navegador.
 
 `npm run test:spider-storage` verifica recuperação após recarregar, três dificuldades, desfazer persistido, histórico limitado, cópia independente, validação de dados, troca de modo, cancelamento, notas existentes e armazenamento bloqueado.
+
+## Pixel Studio
+
+Editor de pixel art com tela transparente de **16 × 16, 32 × 32 ou 64 × 64** pixels. Escolha o tamanho da próxima tela e use **Novo desenho**; substituir a arte atual pede confirmação. A primeira versão mantém um único desenho editável neste navegador.
+
+- **Lápis**, **Borracha** e **Preencher**, paleta nas cores do projeto e seletor de cor.
+- Arraste para desenhar sem lacunas; cada traço vira uma ação. **Desfazer/Refazer** mantém até 60 ações enquanto a janela está aberta. **Limpar desenho** pede confirmação e pode ser desfeito.
+- Zoom de 4× a 24×, grade opcional e indicação do pixel selecionado. A grade, o cursor e o fundo quadriculado são apenas do editor e não aparecem no PNG.
+- **Salvar agora** grava o desenho editável. Alterações são salvas automaticamente em IndexedDB (`pixel-oi-studio`), sem alterar os bancos de notas, arquivos ou Spider. Após recarregar, a arte volta com nome e tamanho; o histórico de desfazer é da janela atual.
+- **Salvar na Galeria** cria uma nova cópia PNG na Galeria e em Arquivos. Editar o desenho não modifica as cópias anteriores. **Baixar PNG** exporta diretamente para o computador.
+- Exportação no tamanho original ou ampliada 4×/8×, preservando transparência e pixels nítidos. O PNG exportado é a imagem final; não inclui o histórico de edição.
+- No teclado: **P** lápis, **B** borracha, **F** preenchimento, **Ctrl/Cmd + Z** desfazer, **Ctrl/Cmd + Shift + Z** ou **Ctrl + Y** refazer, **Ctrl/Cmd + S** salvar. Foque a tela, mova com as setas e pinte com Espaço. Atalhos de edição de texto continuam funcionando nos campos.
+
+Espere a mensagem **Desenho salvo neste navegador** antes de sair. Se o armazenamento falhar, a arte permanece na sessão e é possível tentar salvar novamente ou baixar o PNG. Fechar a janela força o salvamento pendente. Limpar os dados do site ou trocar de navegador/perfil não leva o desenho junto.
+
+`js/apps/studio.js` contém a interface, `js/shared/studio-model.js` as operações de desenho e `js/shared/studio-storage.js` a persistência. `npm run test:studio` verifica traços, preenchimento, transparência do PNG, desfazer/refazer, teclado, persistência, Galeria, confirmações, toque e armazenamento bloqueado.

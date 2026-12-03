@@ -45,7 +45,7 @@ const assert = require("node:assert/strict");
       .click();
     assert.equal(
       await log.locator(".guide-answer").last().locator("button").count(),
-      6,
+      7,
     );
     await ask("Onde ficou minha nota?");
     assert.match(
@@ -78,7 +78,7 @@ const assert = require("node:assert/strict");
     await ask("Quais apps faltam?");
     assert.match(
       await log.locator(".guide-answer").last().textContent(),
-      /único aplicativo/,
+      /dez aplicativos/,
     );
     await ask("<img src=x onerror=alert(1)>");
     assert.equal(await log.locator(".guide-question img").count(), 0);

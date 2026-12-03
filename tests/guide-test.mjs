@@ -67,5 +67,5 @@ test("contexto é opcional e perguntas fora do assunto têm alternativa", () => 
   for (const q of welcomeQuestions)
     assert.notEqual(getGuideAnswer(q).id, "unknown");
   assert.equal(isPendingApp({ id: "assistant" }), false);
-  assert.equal(isPendingApp({ id: "studio" }), true);
+  assert.equal(isPendingApp({ id: "studio" }), false);
 });

@@ -60,4 +60,4 @@ export function parsePixel(input) {
     };
   return { type: "open", id: app.id };
 }
-export const isPendingApp = (app) => app.id === "studio";
+export const isPendingApp = (app) => Boolean(app.pending);

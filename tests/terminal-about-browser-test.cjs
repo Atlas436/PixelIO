@@ -26,9 +26,10 @@ const assert = require("node:assert/strict");
     await run("pixel ajuda");
     assert.match(await output.textContent(), /pixel abrir <app>/);
     await run("pixel listar");
-    assert.match(
-      await output.textContent(),
-      /Pixel Studio — em desenvolvimento/,
+    assert.match(await output.textContent(), /Pixel Studio/);
+    assert.doesNotMatch(
+      await output.locator(".terminal-response").last().textContent(),
+      /em desenvolvimento/,
     );
     await run("pixel versao");
     assert.match(await output.textContent(), /versão 0\.1\.0/);

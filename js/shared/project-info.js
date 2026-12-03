@@ -10,8 +10,7 @@ export const commands = [
   },
   {
     syntax: "pixel listar",
-    description:
-      "Lista os aplicativos e indica os que ainda estão em desenvolvimento.",
+    description: "Lista os aplicativos disponíveis.",
   },
   { syntax: "pixel versao", description: "Mostra a versão do Pixel.OI." },
   { syntax: "pixel limpar", description: "Limpa a tela do Terminal." },

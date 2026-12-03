@@ -99,6 +99,7 @@ export class WindowManager {
       gallery: { width: 940, height: 680 },
       terminal: { width: 760, height: 520 },
       assistant: { width: 800, height: 680 },
+      studio: { width: 1020, height: 760 },
       about: { width: 820, height: 680 },
       notes: { width: 900, height: 680 },
       files: { width: 880, height: 660 },

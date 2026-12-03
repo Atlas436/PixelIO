@@ -65,8 +65,8 @@ const appHelp = {
     "Qual é a versão?",
   ],
   studio: [
-    "Pixel Studio está a caminho",
-    "O Pixel Studio ainda está em desenvolvimento e foi reservado para a última etapa do projeto. Por enquanto, o atalho mostra apenas essa indicação. Para guardar ou visualizar imagens agora, use a Galeria.",
+    "Criar pixel art no Studio",
+    "No Pixel Studio, desenhe com Lápis, Borracha e Preencher em telas de 16, 32 ou 64 pixels. Use a paleta ou escolha uma cor, ajuste o zoom e ligue a grade. Desfazer e Refazer guardam até 60 ações nesta janela. O desenho atual é salvo automaticamente neste navegador. Salvar na Galeria cria uma cópia PNG também em Arquivos; Baixar PNG exporta uma cópia transparente, com opção de ampliar sem borrar. Novo desenho pede confirmação antes de substituir o atual.",
     "Como importo uma imagem?",
   ],
   assistant: [
@@ -86,8 +86,8 @@ function introduction() {
   return answer(
     "intro",
     "Explore o Pixel.OI",
-    "Você pode escrever no Notas, organizar documentos em Arquivos, ver imagens na Galeria, ouvir música, jogar Spider e abrir apps pelo Terminal. Escolha uma sugestão ou um atalho para começar.",
-    ["notes", "files", "gallery", "music", "solitaire", "terminal"],
+    "Você pode desenhar no Pixel Studio, escrever no Notas, organizar documentos em Arquivos, ver imagens na Galeria, ouvir música, jogar Spider e abrir apps pelo Terminal. Escolha uma sugestão ou um atalho para começar.",
+    ["studio", "notes", "files", "gallery", "music", "solitaire", "terminal"],
     welcomeQuestions,
   );
 }
@@ -144,7 +144,7 @@ export function getGuideAnswer(question, contextId = null) {
     return answer(
       "pending",
       "O que ainda falta",
-      "O Pixel Studio é o único aplicativo ainda em desenvolvimento. O guia já funciona com respostas preparadas. O artigo do projeto já pode ser lido e baixado no Sobre.",
+      "Os dez aplicativos da primeira versão já estão disponíveis, incluindo o Pixel Studio. O guia funciona com respostas preparadas e o artigo pode ser lido e baixado no Sobre. Backup e restauração dos dados locais são possíveis melhorias futuras.",
       ["studio", "about"],
     );
   if (/\b(studio|desenhar|desenho)\b/.test(q)) return guideForApp("studio");
