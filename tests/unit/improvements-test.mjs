@@ -1,8 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { formatNoteHtml } from "../js/shared/note-format.js";
-import { validateMusicItems } from "../js/shared/music-library.js";
-import { validStudioProject } from "../js/shared/studio-model.js";
+import { formatNoteHtml } from "../../js/shared/note-format.js";
+import { validateMusicItems } from "../../js/shared/music-library.js";
+import { validStudioProject } from "../../js/shared/studio-model.js";
 test("notas formatadas só produzem marcação segura", () => {
   const html = formatNoteHtml(
     "# Título\n\n**Forte**\n\n- Um\n- Dois\n\n<img src=x onerror=alert(1)>",

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { parsePixel } from "../js/shared/pixel-language.js";
-import { projectVersion, commands } from "../js/shared/project-info.js";
+import { parsePixel } from "../../js/shared/pixel-language.js";
+import { projectVersion, commands } from "../../js/shared/project-info.js";
 import { readFileSync } from "node:fs";
 test("comandos Pixel, espaços, acentos e aliases", () => {
   for (const [input, type] of [
@@ -54,7 +54,7 @@ test("entradas desconhecidas não abrem apps nem executam código", () => {
 test("versão e ajuda têm fonte consistente", () => {
   assert.equal(
     projectVersion,
-    JSON.parse(readFileSync(new URL("../package.json", import.meta.url)))
+    JSON.parse(readFileSync(new URL("../../package.json", import.meta.url)))
       .version,
   );
   for (const command of commands)

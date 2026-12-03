@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { SpiderGame, isSequence } from "../js/shared/spider-rules.js";
+import { SpiderGame, isSequence } from "../../js/shared/spider-rules.js";
 
 const card = (rank, faceUp = true, id = rank) => ({
   id,

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {
   StudioDrawing,
   validStudioProject,
-} from "../js/shared/studio-model.js";
+} from "../../js/shared/studio-model.js";
 const small = () =>
   new StudioDrawing({
     version: 1,

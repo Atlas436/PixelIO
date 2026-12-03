@@ -5,7 +5,7 @@ import {
   isFolder,
   folderTrail,
   validateDestination,
-} from "../js/shared/file-tree.js";
+} from "../../js/shared/file-tree.js";
 const entries = [
   { id: "a", kind: "folder", name: "A", parentId: null },
   { id: "b", kind: "folder", name: "B", parentId: "a" },

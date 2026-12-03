@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { resizeRect, snapRect } from "../js/system/window-geometry.js";
+import { resizeRect, snapRect } from "../../js/system/window-geometry.js";
 test("metades cobrem a área sem lacunas inclusive larguras ímpares", () => {
   for (const width of [640, 901, 1280]) {
     const area = { width, height: 700 },

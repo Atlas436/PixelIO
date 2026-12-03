@@ -1,11 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { SpiderGame } from "../js/shared/spider-rules.js";
+import { SpiderGame } from "../../js/shared/spider-rules.js";
 import {
   spiderRecord,
   restoreSpiderRecord,
   maxSavedUndo,
-} from "../js/shared/spider-storage.js";
+} from "../../js/shared/spider-storage.js";
 test("restaura jogo e desfazer nas três dificuldades", () => {
   for (const count of [1, 2, 4]) {
     const game = new SpiderGame(() => 0.4, count);

@@ -6,7 +6,7 @@ import {
   foldText,
   isTextFile,
   formatBytes,
-} from "../js/shared/documents-store.js";
+} from "../../js/shared/documents-store.js";
 test("nomes de arquivo válidos e caminhos recusados", () => {
   assert.equal(
     validateFilename(" Memória da aula.txt "),

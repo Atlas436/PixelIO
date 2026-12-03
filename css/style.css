@@ -20,7 +20,7 @@ html,
 body {
   margin: 0;
   overflow: hidden;
-  cursor: url("../assets/ponteiro.png"), auto;
+  cursor: url("../assets/cursor/ponteiro.png"), auto;
 }
 button,
 input {
@@ -28,7 +28,7 @@ input {
 }
 button {
   color: inherit;
-  cursor: url("../assets/ponteiro.png"), pointer;
+  cursor: url("../assets/cursor/ponteiro.png"), pointer;
   border: 1px solid transparent;
   background: var(--base);
 }
@@ -46,7 +46,7 @@ input:focus-visible {
   outline-offset: 3px;
 }
 button:disabled {
-  cursor: url("../assets/ponteiro.png"), default;
+  cursor: url("../assets/cursor/ponteiro.png"), default;
 }
 img {
   image-rendering: pixelated;
@@ -66,7 +66,7 @@ p {
 }
 .welcome,
 #system {
-  background: var(--base) url("../assets/Pixel Sunset Night Sky.png")
+  background: var(--base) url("../assets/fundos/Pixel Sunset Night Sky.png")
     center/cover no-repeat;
 }
 .welcome {
@@ -432,7 +432,7 @@ output {
   padding: 4px 6px 4px 14px;
   user-select: none;
   touch-action: none;
-  cursor: url("../assets/ponteiro.png"), move;
+  cursor: url("../assets/cursor/ponteiro.png"), move;
   gap: 12px;
 }
 .window-title {

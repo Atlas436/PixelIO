@@ -1,5 +1,8 @@
 // Os nomes originais do Drive foram preservados, inclusive a extensão dupla.
-const asset = (name) => new URL(`../../assets/${name}`, import.meta.url).href;
+const asset = (name) => {
+  const folder = /_(normal|hover|pressed)\./.test(name) ? "botoes" : "interface";
+  return new URL(`../../assets/${folder}/${name}`, import.meta.url).href;
+};
 const originalNames = {
   volume_baixo_normal: "volume_baixo_normal.png (2).png",
 };

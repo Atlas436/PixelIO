@@ -1,8 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { StudioDrawing } from "../js/shared/studio-model.js";
-import { storageSummary } from "../js/shared/storage-usage.js";
-import { validAccessibility } from "../js/shared/accessibility.js";
+import { StudioDrawing } from "../../js/shared/studio-model.js";
+import { storageSummary } from "../../js/shared/storage-usage.js";
+import { validAccessibility } from "../../js/shared/accessibility.js";
 const drawing = () =>
   new StudioDrawing({
     version: 1,

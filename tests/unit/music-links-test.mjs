@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { parseMusicLink } from "../js/shared/music-links.js";
+import { parseMusicLink } from "../../js/shared/music-links.js";
 
 test("YouTube: watch, link curto, shorts, live e playlists", () => {
   const id = "dQw4w9WgXcQ";

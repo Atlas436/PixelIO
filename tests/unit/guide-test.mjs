@@ -4,9 +4,9 @@ import {
   getGuideAnswer,
   guideForApp,
   welcomeQuestions,
-} from "../js/shared/guide-knowledge.js";
-import { apps } from "../js/system/app-catalog.js";
-import { isPendingApp } from "../js/shared/pixel-language.js";
+} from "../../js/shared/guide-knowledge.js";
+import { apps } from "../../js/system/app-catalog.js";
+import { isPendingApp } from "../../js/shared/pixel-language.js";
 test("guia explica tarefas sem inventar funcionalidades", () => {
   const cases = [
     ["Onde ficou minha nota?", "storage"],

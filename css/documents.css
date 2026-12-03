@@ -197,14 +197,14 @@
   color: var(--normal);
   border: 1px solid var(--normal);
   padding: 8px 12px;
-  cursor: url("../assets/ponteiro.png"), pointer;
+  cursor: url("../assets/cursor/ponteiro.png"), pointer;
 }
 .document-import input {
   position: absolute;
   inset: 0;
   width: 100%;
   opacity: 0;
-  cursor: url("../assets/ponteiro.png"), pointer;
+  cursor: url("../assets/cursor/ponteiro.png"), pointer;
 }
 .document-import:focus-within {
   outline: 2px solid var(--normal);
