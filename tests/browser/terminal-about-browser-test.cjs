@@ -89,6 +89,18 @@ const assert = require("node:assert/strict");
       await about.locator(".about-article-text p").allTextContents(),
       expected,
     );
+    assert.equal(await about.locator(".about-article").isVisible(), false);
+    await about.getByRole("tab", { name: "Artigo", exact: true }).click();
+    assert.equal(await about.locator(".about-article").isVisible(), true);
+    assert.equal(await about.locator(".about-members").isVisible(), false);
+    await about
+      .getByRole("tab", { name: "Artigo", exact: true })
+      .press("ArrowLeft");
+    assert.equal(await about.locator(".about-members").isVisible(), true);
+    await about
+      .getByRole("tab", { name: "Sobre o projeto", exact: true })
+      .press("End");
+    assert.equal(await about.locator(".about-article").isVisible(), true);
     const pdfDownload = page.waitForEvent("download");
     await about.locator("[data-article-download]").click();
     const pdf = await pdfDownload;
@@ -126,7 +138,8 @@ const assert = require("node:assert/strict");
       await page.evaluate(() => document.documentElement.scrollWidth),
       360,
     );
-    await about.locator("section").last().scrollIntoViewIfNeeded();
+    await about.getByRole("tab", { name: "Artigo", exact: true }).click();
+    await about.locator(".about-article").scrollIntoViewIfNeeded();
     await page.screenshot({ path: "/workspace/work/about-mobile.png" });
     assert.deepEqual(errors, []);
     console.log(

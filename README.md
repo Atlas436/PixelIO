@@ -305,3 +305,5 @@ Na entrada da **Spider**, a partida salva aparece antes das dificuldades, com se
 - **Espelhar horizontalmente/verticalmente:** inverte a arte inteira, preservando a transparência e permitindo Desfazer/Refazer.
 
 Validação adicional: `npm run test:usability` cobre formas e espelhamento, passeio e foco, persistência das preferências, espaço/alertas/falhas, tela pequena, ferramentas do Studio e retomada da Spider. Como nos demais testes de navegador, use `PIXEL_URL` para apontar para o servidor local.
+
+No **Sobre**, a aba **Sobre o projeto** reúne proposta, inspiração, integrantes, comandos e atalhos. A aba **Artigo** contém o texto completo e os links para abrir ou baixar o PDF original. As abas também aceitam setas, Home e End pelo teclado.

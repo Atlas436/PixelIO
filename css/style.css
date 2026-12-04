@@ -1292,3 +1292,7 @@ select:focus-visible,textarea:focus-visible,summary:focus-visible {outline:2px s
 :root:is([data-text-size="16"],[data-text-size="18"]) #desktop {grid-template-rows:repeat(5,120px);grid-auto-columns:120px;}
 :root:is([data-text-size="16"],[data-text-size="18"]) .app-name {max-width:100%;overflow-wrap:anywhere;}
 @media(max-height:620px) {:root:is([data-text-size="16"],[data-text-size="18"]) #desktop {grid-template-rows:repeat(3,120px);}}
+
+.about-tabs {display:flex;gap:8px;position:sticky;top:0;z-index:1;background:var(--base);border-bottom:1px solid var(--line);padding:8px 0;margin:12px 0;}
+.about-tabs [role="tab"] {padding:8px 12px;border:1px solid var(--line);font:inherit;}
+.about-tabs [aria-selected="true"] {color:var(--normal);border-color:var(--normal);background:#94d2d415;}

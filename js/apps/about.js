@@ -35,5 +35,56 @@ export function createAbout() {
       article.append(text);
     }
   }
+  const tabs = document.createElement("div");
+  tabs.className = "about-tabs";
+  tabs.setAttribute("role", "tablist");
+  tabs.setAttribute("aria-label", "Seções do Sobre");
+  const infoPanel = document.createElement("div"),
+    articlePanel = document.createElement("div");
+  for (const section of [...root.querySelectorAll(":scope > section")])
+    (section.classList.contains("about-article")
+      ? articlePanel
+      : infoPanel
+    ).append(section);
+  const panels = [infoPanel, articlePanel];
+  const buttons = ["Sobre o projeto", "Artigo"].map((label, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.id = `about-tab-${index}`;
+    button.textContent = label;
+    button.setAttribute("role", "tab");
+    button.setAttribute("aria-controls", `about-panel-${index}`);
+    const panel = panels[index];
+    panel.id = `about-panel-${index}`;
+    panel.setAttribute("role", "tabpanel");
+    panel.setAttribute("aria-labelledby", button.id);
+    panel.tabIndex = 0;
+    button.onclick = () => select(index);
+    button.onkeydown = (event) => {
+      const target = {
+        ArrowRight: (index + 1) % 2,
+        ArrowLeft: (index + 1) % 2,
+        Home: 0,
+        End: 1,
+      }[event.key];
+      if (target === undefined) return;
+      event.preventDefault();
+      select(target);
+      buttons[target].focus();
+    };
+    tabs.append(button);
+    return button;
+  });
+  function select(index) {
+    buttons.forEach((button, i) => {
+      button.setAttribute("aria-selected", String(i === index));
+      button.tabIndex = i === index ? 0 : -1;
+      panels[i].hidden = i !== index;
+    });
+    root.scrollTop = 0;
+  }
+  root.querySelector(".about-heading").after(tabs);
+  root.append(infoPanel, articlePanel);
+  select(0);
   return root;
 }
